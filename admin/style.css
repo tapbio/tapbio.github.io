@@ -31,6 +31,8 @@ legend{font-weight:600;font-size:15px;padding:0 8px}
 .btn.primary:hover{background:var(--acc-d)}
 .btn.ghost{background:transparent;border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--ink)}
+.topbar .btn.ghost{color:#E6F8FF;border-color:rgba(230,248,255,.4)}
+.topbar .btn.ghost:hover{border-color:#E6F8FF}
 .btn.danger{background:var(--danger);color:#fff}
 .btn.ghost.danger{color:var(--danger);border-color:#eec5c0;background:transparent}
 .btn:disabled{opacity:.55;cursor:not-allowed}
