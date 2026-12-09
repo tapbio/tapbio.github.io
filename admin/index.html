@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل مدیریت Tapbio</title>
+<meta name="description" content="پنل مدیریت Tapbio — ساخت و ویرایش صفحه‌های لینک در بیو.">
+<meta name="theme-color" content="#0B2A3D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Z<span>pro</span> <small>پنل مدیریت</small></div>
+  <div class="top-actions">
+    <span id="repoLabel" class="repo-label"></span>
+    <button class="btn ghost" id="settingsBtn" type="button">تنظیمات ریپو</button>
+    <button class="btn ghost danger" id="logoutBtn" type="button">خروج و پاک کردن توکن</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ورود با توکن -->
+  <section id="loginView" class="card hidden">
+    <h1>اتصال به گیت‌هاب</h1>
+    <p class="hint">برای ذخیرهٔ صفحه‌ها، یک توکن دسترسی دقیق (Fine-grained PAT) بسازید که فقط به همین ریپو دسترسی <b>Contents: Read and write</b> داشته باشد. توکن فقط در مرورگر شما (localStorage) می‌ماند و هرگز داخل فایلی در ریپو نوشته نمی‌شود.</p>
+    <label class="field"><span>Owner (نام کاربری یا سازمان)</span><input id="ownerInput" type="text" value="tapbio" dir="ltr" autocomplete="off"></label>
+    <label class="field"><span>نام ریپو</span><input id="repoInput" type="text" value="tapbio.github.io" dir="ltr" autocomplete="off"></label>
+    <label class="field"><span>شاخه (Branch)</span><input id="branchInput" type="text" value="main" dir="ltr" autocomplete="off"></label>
+    <label class="field"><span>توکن دسترسی (Fine-grained PAT)</span><input id="tokenInput" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_..."></label>
+    <button class="btn primary" id="connectBtn" type="button">اتصال و ورود</button>
+    <p class="hint small">نحوهٔ ساخت توکن در README ریپو آمده است.</p>
+    <p id="loginError" class="error hidden"></p>
+  </section>
+
+  <!-- لیست صفحه‌ها -->
+  <section id="listView" class="hidden">
+    <div class="list-head">
+      <h1>صفحه‌ها <span id="pageCount" class="count"></span></h1>
+      <button class="btn primary" id="newPageBtn" type="button">+ صفحهٔ جدید</button>
+    </div>
+    <input id="searchInput" class="search" type="search" placeholder="جستجو بر اساس نام یا slug...">
+    <div id="pagesList" class="pages-list"></div>
+    <p id="emptyState" class="hint hidden">هنوز صفحه‌ای نساخته‌اید. با دکمهٔ «صفحهٔ جدید» اولین صفحه را بسازید.</p>
+  </section>
+
+  <!-- ویرایشگر -->
+  <section id="editorView" class="hidden">
+    <div class="editor-head">
+      <button class="btn ghost" id="backBtn" type="button">→ بازگشت به لیست</button>
+      <h1 id="editorTitle">صفحهٔ جدید</h1>
+      <button class="btn primary" id="saveBtn" type="button">ذخیره و انتشار</button>
+    </div>
+    <div class="editor-grid">
+      <form id="pageForm" class="form" autocomplete="off">
+        <fieldset class="card">
+          <legend>هویت</legend>
+          <label class="field"><span>اسم فارسی *</span><input id="f_nameFa" type="text" required></label>
+          <label class="field"><span>اسم انگلیسی</span><input id="f_nameEn" type="text" dir="ltr" placeholder="Hamide Sadeghi"></label>
+          <label class="field"><span>عنوان شغلی</span><input id="f_title" type="text" placeholder="آرایشگر"></label>
+          <label class="field"><span>یک خط توضیح</span><input id="f_desc" type="text" placeholder="آموزش ۲۰ لاین تخصصی زیبایی"></label>
+          <label class="field"><span>نشان افتخار</span><input id="f_badge" type="text" placeholder="مربی رسمی فنی و حرفه‌ای"></label>
+          <div class="field">
+            <span>عکس پروفایل</span>
+            <div class="avatar-row">
+              <img id="avatarPreview" class="avatar-preview hidden" alt="پیش‌نمایش عکس">
+              <label class="btn ghost file-btn">انتخاب عکس<input id="f_avatar" type="file" accept="image/*" hidden></label>
+              <button class="btn ghost danger hidden" id="removeAvatarBtn" type="button">حذف عکس</button>
+            </div>
+            <p class="hint small">مربعی کراپ و به WebP حداکثر ۴۰۰×۴۰۰ فشرده می‌شود و به‌صورت فایل جدا (<code>avatar.webp</code>) ذخیره می‌شود.</p>
+          </div>
+          <label class="field"><span>slug (آدرس صفحه) *</span>
+            <input id="f_slug" type="text" dir="ltr" required placeholder="hamidesadeghi">
+            <span class="hint small">فقط حروف کوچک انگلیسی، عدد و خط تیره. بعد از ساخت قابل تغییر نیست.</span>
+            <span id="slugError" class="error hidden"></span>
+          </label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>تماس و رزرو</legend>
+          <label class="field"><span>شمارهٔ موبایل *</span><input id="f_phone" type="tel" dir="ltr" placeholder="09390322192"></label>
+          <label class="field"><span>متن پیش‌فرض پیام واتساپ</span><input id="f_waText" type="text" placeholder="سلام، می‌خواهم نوبت بگیرم"></label>
+          <label class="field"><span>تعداد دنبال‌کننده (اینستاگرام)</span><input id="f_followers" type="number" min="0" dir="ltr" placeholder="2637"></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>شبکه‌های اجتماعی — فقط نام کاربری</legend>
+          <div class="social-grid">
+            <label class="field"><span>اینستاگرام</span><input id="f_instagram" type="text" dir="ltr" placeholder="hamideh.sadeghi_beauty"></label>
+            <label class="field"><span>تلگرام</span><input id="f_telegram" type="text" dir="ltr" placeholder="username"></label>
+            <label class="field"><span>تردز</span><input id="f_threads" type="text" dir="ltr" placeholder="username"></label>
+            <label class="field"><span>ایتا</span><input id="f_eitaa" type="text" dir="ltr" placeholder="username"></label>
+            <label class="field"><span>روبیکا</span><input id="f_rubika" type="text" dir="ltr" placeholder="username"></label>
+            <label class="field"><span>سروش</span><input id="f_soroush" type="text" dir="ltr" placeholder="username"></label>
+            <label class="field"><span>بله</span><input id="f_bale" type="text" dir="ltr" placeholder="username"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>مکان و نشان‌ها</legend>
+          <label class="field"><span>آدرس یا لینک گوگل مپس</span><input id="f_maps" type="text" dir="ltr" placeholder="تهران، خیابان ... یا https://maps.google.com/?q=...">
+            <span class="hint small">اگر خالی باشد، دکمهٔ مسیریابی اصلاً نمایش داده نمی‌شود.</span></label>
+          <label class="field"><span>لینک واقعی اینماد</span><input id="f_enamadLink" type="url" dir="ltr" placeholder="https://trustseal.enamad.ir/?id=..."></label>
+          <label class="field"><span>کد اینماد (اختیاری)</span><input id="f_enamadCode" type="text" dir="ltr"></label>
+          <label class="field"><span>لینک واقعی ساماندهی</span><input id="f_samandehiLink" type="url" dir="ltr" placeholder="https://logo.samandehi.ir/..."></label>
+          <label class="field"><span>کد ساماندهی (اختیاری)</span><input id="f_samandehiCode" type="text" dir="ltr"></label>
+          <p class="hint small">بدون لینک واقعی، نشان نمایش داده نمی‌شود.</p>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>ظاهر</legend>
+          <label class="field"><span>رنگ اصلی</span>
+            <span class="color-row"><input id="f_accent" type="color" value="#1E7EA0"><code id="accentHex">#1E7EA0</code></span></label>
+          <div class="field"><span>قالب</span>
+            <div class="theme-cards">
+              <label class="theme-card" data-theme="light"><input type="radio" name="theme" value="light" checked><b>روشن</b><span>سطح نرم روشن</span></label>
+              <label class="theme-card" data-theme="dark"><input type="radio" name="theme" value="dark"><b>تیره</b><span>سرمه‌ای تیره</span></label>
+              <label class="theme-card" data-theme="warm"><input type="radio" name="theme" value="warm"><b>گرم و زنانه</b><span>کرم گرم و لطیف</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>دکمه‌های دلخواه</legend>
+          <div id="customBtns"></div>
+          <button class="btn ghost" id="addCustomBtn" type="button">+ افزودن دکمه</button>
+        </fieldset>
+      </form>
+
+      <div class="preview-col">
+        <div class="preview-sticky">
+          <h2>پیش‌نمایش زنده — موبایل</h2>
+          <div class="phone-frame"><iframe id="previewFrame" title="پیش‌نمایش صفحه"></iframe></div>
+          <p class="hint small">پیش‌نمایش با هر تغییر در فرم به‌روز می‌شود.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- مودال QR -->
+<div id="qrModal" class="modal hidden">
+  <div class="modal-box">
+    <button class="modal-close" id="qrClose" type="button">✕</button>
+    <h3 id="qrTitle">QR کد صفحه</h3>
+    <img id="qrImg" alt="QR کد">
+    <p id="qrUrl" class="hint" dir="ltr"></p>
+  </div>
+</div>
+
+<!-- مودال تایید حذف -->
+<div id="confirmModal" class="modal hidden">
+  <div class="modal-box">
+    <h3>حذف صفحه؟</h3>
+    <p id="confirmText" class="hint"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="confirmCancel" type="button">انصراف</button>
+      <button class="btn danger" id="confirmOk" type="button">حذف کن</button>
+    </div>
+  </div>
+</div>
+
+<!-- مودال تنظیمات ریپو -->
+<div id="settingsModal" class="modal hidden">
+  <div class="modal-box">
+    <button class="modal-close" id="settingsClose" type="button">✕</button>
+    <h3>تنظیمات ریپو</h3>
+    <label class="field"><span>Owner</span><input id="s_owner" type="text" dir="ltr"></label>
+    <label class="field"><span>نام ریپو</span><input id="s_repo" type="text" dir="ltr"></label>
+    <label class="field"><span>شاخه</span><input id="s_branch" type="text" dir="ltr"></label>
+    <button class="btn primary" id="settingsSave" type="button">ذخیره</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
