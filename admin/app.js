@@ -56,6 +56,7 @@ const ICONS = {
   share: '<svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>',
   contact: '<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>',
   clock: '<svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.83 14.12c-.25.7-1.45 1.33-2.02 1.42-.52.08-1.17.11-1.89-.12-.44-.14-1-.32-1.71-.63-3.02-1.3-4.99-4.34-5.14-4.54-.15-.2-1.23-1.63-1.23-3.11 0-1.48.78-2.21 1.05-2.51.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.18.01.44-.07.69.53.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.8 1.32 1.71 2.14 1.18 1.05 2.17 1.38 2.47 1.53.3.15.48.13.65-.07.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.78.84 2.08.99.3.15.5.23.58.35.07.13.07.75-.18 1.45z"/></svg>',
   eitaa: '<svg viewBox="0 0 24 24"><path d="M21.9 4.6L18.8 19c-.23 1-.83 1.24-1.68.78l-4.65-3.43-2.24 2.16c-.25.25-.46.46-.94.46l.33-4.7L18.1 6.9c.37-.33-.08-.51-.58-.18L7 13.2 2.4 11.75c-1-.31-1.02-1-.21-1.48L20.2 3.8c.83-.3 1.55.2 1.7.8z"/></svg>',
   rubika: '<svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
   soroush: '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -71,6 +72,29 @@ const SOCIAL_LINKS = {
   bale: u => 'https://ble.ir/' + u
 };
 const SOCIAL_LABELS = { instagram: 'اینستاگرام', telegram: 'تلگرام', threads: 'تردز', eitaa: 'ایتا', rubika: 'روبیکا', soroush: 'سروش', bale: 'بله' };
+
+/* ---------- نمایش دکمه‌ها و بخش‌ها ---------- */
+/* هر کلید: true = نمایش، false = مخفی. نبودِ کلید در data.json قدیمی = نمایش (سازگار با قبل). */
+const VIS_ITEMS = [
+  { group: 'دکمه‌ها', key: 'whatsapp', label: 'رزرو نوبت در واتساپ' },
+  { group: 'دکمه‌ها', key: 'call', label: 'تماس' },
+  { group: 'دکمه‌ها', key: 'instagram', label: 'اینستاگرام' },
+  { group: 'دکمه‌ها', key: 'threads', label: 'تردز' },
+  { group: 'دکمه‌ها', key: 'neshan', label: 'مسیریابی با نشان' },
+  { group: 'دکمه‌ها', key: 'share', label: 'اشتراک‌گذاری' },
+  { group: 'دکمه‌ها', key: 'vcard', label: 'ذخیرهٔ مخاطب' },
+  { group: 'دکمه‌ها', key: 'messengers', label: 'پنل پیام‌رسان‌ها' },
+  { group: 'دکمه‌ها', key: 'phone', label: 'شماره تلفن (کپی)' },
+  { group: 'دکمه‌ها', key: 'custom', label: 'دکمه‌های دلخواه' },
+  { group: 'بخش‌ها', key: 'announcement', label: 'بنر اطلاع‌رسانی' },
+  { group: 'بخش‌ها', key: 'services', label: 'خدمات و قیمت‌ها' },
+  { group: 'بخش‌ها', key: 'portfolio', label: 'نمونه‌کارها' },
+  { group: 'بخش‌ها', key: 'courses', label: 'دوره‌های آموزشی' },
+  { group: 'بخش‌ها', key: 'reviews', label: 'نظر مشتری‌ها' },
+  { group: 'بخش‌ها', key: 'about', label: 'درباره' },
+  { group: 'بخش‌ها', key: 'contact', label: 'آدرس و ساعت کاری' }
+];
+const isVisible = (d, key) => !d.visible || d.visible[key] !== false;
 
 /* ---------- وضعیت ---------- */
 const cfg = {
@@ -160,6 +184,8 @@ function buildPageHTML(d, opts){
   const titleTag = esc(d.nameFa) + (d.title ? ' | ' + esc(d.title) : '');
   const metaDesc = esc(d.desc || d.title || (d.nameFa + ' — ' + (d.title || '')));
   const waUrl = 'https://wa.me/' + d.phone.wa + (d.waText ? '?text=' + encodeURIComponent(d.waText) : '');
+  const waBlock = isVisible(d, 'whatsapp')
+    ? `<a class="btn btn-primary" href="${waUrl}" target="_blank" rel="noopener">${ICONS.whatsapp}رزرو نوبت در واتساپ</a>` : '';
 
   const avatarBlock = avatarSrc
     ? `<img src="${esc(avatarSrc)}" alt="${esc(d.nameFa)}">`
@@ -171,38 +197,41 @@ function buildPageHTML(d, opts){
   const badgeBlock = d.badge ? `<span class="pill">${esc(d.badge)}</span>` : '';
 
   const tiles = [];
-  tiles.push(`<a class="tile" href="tel:${d.phone.intl}">${ICONS.phone}تماس</a>`);
-  if (d.instagram) tiles.push(`<a class="tile" href="${SOCIAL_LINKS.instagram(d.instagram)}" target="_blank" rel="noopener">${ICONS.instagram}اینستاگرام</a>`);
-  if (d.threads) tiles.push(`<a class="tile" href="${SOCIAL_LINKS.threads(d.threads)}" target="_blank" rel="noopener">${ICONS.threads}تردز</a>`);
-  if (d.neshan) tiles.push(`<a class="tile" href="${esc(d.neshan)}" target="_blank" rel="noopener">${ICONS.pin}مسیریابی با نشان</a>`);
-  tiles.push(`<button class="tile" type="button" id="shareBtn">${ICONS.share}اشتراک‌گذاری</button>`);
-  tiles.push(`<a class="tile" href="contact.vcf" download>${ICONS.contact}ذخیرهٔ مخاطب</a>`);
+  if (isVisible(d, 'call')) tiles.push(`<a class="tile" href="tel:${d.phone.intl}">${ICONS.phone}تماس</a>`);
+  if (d.instagram && isVisible(d, 'instagram')) tiles.push(`<a class="tile" href="${SOCIAL_LINKS.instagram(d.instagram)}" target="_blank" rel="noopener">${ICONS.instagram}اینستاگرام</a>`);
+  if (d.threads && isVisible(d, 'threads')) tiles.push(`<a class="tile" href="${SOCIAL_LINKS.threads(d.threads)}" target="_blank" rel="noopener">${ICONS.threads}تردز</a>`);
+  if (d.neshan && isVisible(d, 'neshan')) tiles.push(`<a class="tile" href="${esc(d.neshan)}" target="_blank" rel="noopener">${ICONS.pin}مسیریابی با نشان</a>`);
+  if (isVisible(d, 'share')) tiles.push(`<button class="tile" type="button" id="shareBtn">${ICONS.share}اشتراک‌گذاری</button>`);
+  if (isVisible(d, 'vcard')) tiles.push(`<a class="tile" href="contact.vcf" download>${ICONS.contact}ذخیرهٔ مخاطب</a>`);
 
   const msgs = [];
   ['telegram', 'eitaa', 'rubika', 'soroush', 'bale'].forEach(k => {
     if (d[k]) msgs.push(`<a class="msg-btn" href="${SOCIAL_LINKS[k](d[k])}" target="_blank" rel="noopener">${ICONS[k]}${SOCIAL_LABELS[k]}</a>`);
   });
-  const iranBlock = msgs.length
+  const iranBlock = (msgs.length && isVisible(d, 'messengers'))
     ? `<div class="panel"><p class="panel-label">پیام‌رسان‌ها</p><div class="msg-grid">${msgs.join('')}</div></div>` : '';
 
-  const customBlock = (d.customBtns && d.customBtns.length)
+  const customBlock = (isVisible(d, 'custom') && d.customBtns && d.customBtns.length)
     ? d.customBtns.map(b => `<a class="btn custom-btn" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a>`).join('\n  ') : '';
 
-  const announceBar = d.announcement ? `<div class="announce">${esc(d.announcement)}</div>` : '';
-  const servicesBlock = (d.services && d.services.length)
+  const announceBar = (isVisible(d, 'announcement') && d.announcement) ? `<div class="announce">${esc(d.announcement)}</div>` : '';
+  const servicesBlock = (isVisible(d, 'services') && d.services && d.services.length)
     ? `<div class="sec"><h2>خدمات و قیمت‌ها</h2><div class="svc">${d.services.map(s => `<div class="svc-row"><div><b>${esc(s.title)}</b></div>${(s.price || s.duration) ? `<div class="svc-price">${esc(s.price || '')}${s.duration ? `<small>${esc(s.duration)}</small>` : ''}</div>` : ''}</div>`).join('')}</div></div>` : '';
-  const portfolioBlock = (d.portfolio && d.portfolio.length)
+  const portfolioBlock = (isVisible(d, 'portfolio') && d.portfolio && d.portfolio.length)
     ? `<div class="sec"><h2>نمونه‌کارها</h2><div class="pf-grid">${d.portfolio.map(p => `<figure class="pf-item"><img src="${esc(p.src)}" alt="${esc(p.caption || d.nameFa)}" loading="lazy">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div></div>` : '';
-  const coursesBlock = (d.courses && d.courses.length)
+  const coursesBlock = (isVisible(d, 'courses') && d.courses && d.courses.length)
     ? `<div class="sec"><h2>دوره‌های آموزشی</h2><div class="course">${d.courses.map(c => `<div class="course-row"><b>${esc(c.title)}</b>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}${c.price ? `<div class="c-price">${esc(c.price)}</div>` : ''}</div>`).join('')}</div></div>` : '';
-  const reviewsBlock = (d.reviews && d.reviews.length)
+  const reviewsBlock = (isVisible(d, 'reviews') && d.reviews && d.reviews.length)
     ? `<div class="sec"><h2>نظر مشتری‌ها</h2><div class="rev">${d.reviews.map(r => `<div class="rev-row"><p>«${esc(r.text)}»</p><b>— ${esc(r.name)}</b></div>`).join('')}</div></div>` : '';
-  const aboutBlock = d.about ? `<div class="sec"><h2>درباره</h2><p class="about-p">${esc(d.about)}</p></div>` : '';
+  const aboutBlock = (isVisible(d, 'about') && d.about) ? `<div class="sec"><h2>درباره</h2><p class="about-p">${esc(d.about)}</p></div>` : '';
   const contactRows = [];
   if (d.address) contactRows.push(`<div class="c-row">${ICONS.pin}<span>${esc(d.address)}</span></div>`);
   if (d.hours) contactRows.push(`<div class="c-row">${ICONS.clock}<span>${esc(d.hours)}</span></div>`);
-  const contactBlock = (contactRows.length || d.neshan)
-    ? `<div class="sec"><h2>آدرس و ساعت کاری</h2><div class="contact">${contactRows.join('')}${d.neshan ? `<a class="btn neshan-btn" href="${esc(d.neshan)}" target="_blank" rel="noopener">${ICONS.pin}مسیریابی با نشان</a>` : ''}</div></div>` : '';
+  const contactBlock = (isVisible(d, 'contact') && (contactRows.length || (d.neshan && isVisible(d, 'neshan'))))
+    ? `<div class="sec"><h2>آدرس و ساعت کاری</h2><div class="contact">${contactRows.join('')}${(d.neshan && isVisible(d, 'neshan')) ? `<a class="btn neshan-btn" href="${esc(d.neshan)}" target="_blank" rel="noopener">${ICONS.pin}مسیریابی با نشان</a>` : ''}</div></div>` : '';
+
+  const phoneBlock = isVisible(d, 'phone')
+    ? `<button class="phone" type="button" id="copyPhone">${esc(d.phone.display)} · کپی شماره</button>` : '';
 
   const ogTags = absAvatar
     ? `<meta property="og:image" content="${absAvatar}">\n<meta property="og:image:width" content="400">\n<meta property="og:image:height" content="400">` : '';
@@ -227,7 +256,7 @@ function buildPageHTML(d, opts){
     '{{DESC_BLOCK}}': descBlock,
     '{{FOLLOWERS_BLOCK}}': followersBlock,
     '{{BADGE_BLOCK}}': badgeBlock,
-    '{{WA_URL}}': waUrl,
+    '{{WA_BLOCK}}': waBlock,
     '{{ICON_TILES}}': tiles.join(''),
     '{{IRAN_BLOCK}}': iranBlock,
     '{{CUSTOM_BLOCK}}': customBlock,
@@ -238,7 +267,7 @@ function buildPageHTML(d, opts){
     '{{REVIEWS_BLOCK}}': reviewsBlock,
     '{{ABOUT_BLOCK}}': aboutBlock,
     '{{CONTACT_BLOCK}}': contactBlock,
-    '{{PHONE_DISPLAY}}': d.phone.display,
+    '{{PHONE_BLOCK}}': phoneBlock,
     '{{PHONE_DIGITS}}': d.phone.digits
   };
   Object.keys(rep).forEach(k => { html = html.split(k).join(rep[k]); });
@@ -352,7 +381,7 @@ function blankData(){
   return { nameFa: '', nameEn: '', title: '', desc: '', badge: '', slug: '', phone: null,
     waText: '', followers: '', instagram: '', telegram: '', threads: '', eitaa: '', rubika: '',
     soroush: '', bale: '', neshan: '', address: '', hours: '', about: '', announcement: '',
-    services: [], portfolio: [], courses: [], reviews: [],
+    services: [], portfolio: [], courses: [], reviews: [], visible: {},
     accent: '#1E7EA0', theme: 'light', customBtns: [], hasAvatar: false };
 }
 function collectForm(){
@@ -368,11 +397,14 @@ function collectForm(){
   d.courses = editor.courses.filter(c => c.title).map(c => ({ title: c.title, price: c.price || '', desc: c.desc || '' }));
   d.reviews = editor.reviews.filter(r => r.name && r.text).map(r => ({ name: r.name, text: r.text }));
   d.portfolio = editor.portfolio.map(p => ({ src: p.dataUrl || p.src || '', caption: p.caption || '', blob: p.blob || null }));
+  d.visible = {};
+  VIS_ITEMS.forEach(it => { const el = $('#vis_' + it.key); d.visible[it.key] = el ? el.checked : true; });
   d.hasAvatar = editor.hasAvatar;
   return d;
 }
 function fillForm(d){
   FIELD_IDS.forEach(k => { const el = $('#f_' + k); if (el) el.value = d[k] ?? ''; });
+  VIS_ITEMS.forEach(it => { const el = $('#vis_' + it.key); if (el) el.checked = isVisible(d, it.key); });
   $('#f_slug').value = d.slug || '';
   $('#f_accent').value = d.accent || '#1E7EA0';
   $('#accentHex').textContent = d.accent || '#1E7EA0';
