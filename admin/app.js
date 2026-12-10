@@ -320,6 +320,7 @@ function buildPageHTML(d, opts){
     '{{ABOUT_BLOCK}}': aboutBlock,
     '{{CONTACT_BLOCK}}': contactBlock,
     '{{PHONE_BLOCK}}': phoneBlock,
+    '{{EXPIRES_AT}}': d.expiresAt || '',
     '{{PHONE_DIGITS}}': d.phone.digits
   };
   Object.keys(rep).forEach(k => { html = html.split(k).join(rep[k]); });
@@ -354,7 +355,7 @@ async function connect(){
     await gh('GET', `/repos/${cfg.owner}/${cfg.repo}`);
     localStorage.setItem(LS.owner, cfg.owner); localStorage.setItem(LS.repo, cfg.repo);
     localStorage.setItem(LS.branch, cfg.branch); localStorage.setItem(LS.token, cfg.token);
-    updateRepoLabel(); showView('listView'); await loadPages();
+    updateRepoLabel(); showView('listView'); await loadPages(); await loadLicenses();
     toast('متصل شد');
   } catch (e) {
     err.textContent = 'اتصال ناموفق بود: ' + e.message + ' — توکن یا نام ریپو را بررسی کنید.';
@@ -425,6 +426,207 @@ function upsertPageEntry(slug, name){
   if (i >= 0) pages[i] = entry; else pages.unshift(entry);
 }
 
+/* ---------- لایسنس‌ها ---------- */
+const LIC_PLANS = {
+  '1m': { label: '۱ ماهه', months: 1 },
+  '3m': { label: '۳ ماهه', months: 3 },
+  '6m': { label: '۶ ماهه', months: 6 },
+  '12m': { label: '۱ ساله', months: 12 },
+  'life': { label: 'دائمی', months: 0 }
+};
+const LIC_KEY_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function genLicenseKey(){
+  let s = '';
+  for (let i = 0; i < 12; i++) s += LIC_KEY_CHARS[Math.floor(Math.random() * LIC_KEY_CHARS.length)];
+  return 'TAPBIO-' + s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8, 12);
+}
+async function sha256Hex(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+let licenses = [];
+let licensesSha = null;
+const ISSUED_KEYS = 'tapbio_issued_keys';
+function issuedKeys(){ try { return JSON.parse(localStorage.getItem(ISSUED_KEYS) || '{}'); } catch (e) { return {}; } }
+function saveIssuedKey(hash, key){
+  const m = issuedKeys(); m[hash] = key; localStorage.setItem(ISSUED_KEYS, JSON.stringify(m));
+}
+function licenseStatus(lic){
+  if (lic.status === 'revoked') return 'revoked';
+  if (lic.expiresAt && Date.parse(lic.expiresAt) <= Date.now()) return 'expired';
+  return 'active';
+}
+function licenseDaysLeft(lic){
+  if (!lic.expiresAt) return null;
+  return Math.ceil((Date.parse(lic.expiresAt) - Date.now()) / 86400000);
+}
+async function loadLicenses(){
+  try {
+    const f = await getFile('licenses.json');
+    if (f) { licensesSha = f.sha; const data = JSON.parse(f.content); licenses = Array.isArray(data.licenses) ? data.licenses : []; }
+    else { licensesSha = null; licenses = []; }
+  } catch (e) { licenses = []; }
+  renderLicenses();
+}
+async function saveLicensesJson(){
+  await putFile('licenses.json', JSON.stringify({ licenses }, null, 2), 'Update licenses.json', licensesSha);
+  const f = await getFile('licenses.json'); if (f) licensesSha = f.sha;
+}
+function renderLicenses(){
+  const box = $('#licensesList'); if (!box) return;
+  const keys = issuedKeys();
+  box.innerHTML = '';
+  if (!licenses.length) { box.innerHTML = '<p class="hint">هنوز لایسنسی نساخته‌اید.</p>'; return; }
+  licenses.forEach(lic => {
+    const st = licenseStatus(lic);
+    const days = licenseDaysLeft(lic);
+    const stLabel = st === 'active' ? 'فعال' : st === 'expired' ? 'منقضی' : 'لغوشده';
+    const daysLabel = !lic.expiresAt ? 'بدون انقضا' : days > 0 ? faDigits(days) + ' روز مانده' : days === 0 ? 'امروز منقضی می‌شود' : 'منقضی شده';
+    const keyShown = keys[lic.keyHash] || ('••••-••••-' + lic.keyHash.slice(0, 4));
+    const div = document.createElement('div'); div.className = 'lic-card ' + st;
+    div.innerHTML = `
+      <div class="lic-info">
+        <b>${esc(lic.business || lic.slug)}</b>
+        <span class="lic-key" dir="ltr">${esc(keyShown)}</span>
+        <span class="hint small">${esc(lic.slug)} · ${esc((LIC_PLANS[lic.plan] || {}).label || lic.plan)} · ${lic.expiresAt ? 'تا ' + esc(new Date(lic.expiresAt).toLocaleDateString('fa-IR')) : 'دائمی'} · ${daysLabel}</span>
+      </div>
+      <span class="lic-badge ${st}">${stLabel}</span>
+      <div class="lic-actions">
+        ${keys[lic.keyHash] ? `<button class="btn sm ghost" data-act="copy">کپی کلید</button>` : ''}
+        <button class="btn sm ghost" data-act="renew1">تمدید ۱ ماهه</button>
+        <button class="btn sm ghost" data-act="renew12">تمدید ۱ ساله</button>
+        ${st === 'active' ? `<button class="btn sm ghost" data-act="deact">غیرفعال</button>` : `<button class="btn sm ghost" data-act="react">فعال‌سازی</button>`}
+        <button class="btn sm ghost danger" data-act="del">حذف</button>
+      </div>`;
+    const q = s => div.querySelector(`[data-act=${s}]`);
+    if (q('copy')) q('copy').onclick = async () => { try { await navigator.clipboard.writeText(keys[lic.keyHash]); toast('کلید کپی شد'); } catch (e) {} };
+    q('renew1').onclick = () => renewLicense(lic.keyHash, 1);
+    q('renew12').onclick = () => renewLicense(lic.keyHash, 12);
+    if (q('deact')) q('deact').onclick = () => setLicenseStatus(lic.keyHash, 'revoked');
+    if (q('react')) q('react').onclick = () => setLicenseStatus(lic.keyHash, 'active');
+    q('del').onclick = () => deleteLicense(lic.keyHash);
+    box.appendChild(div);
+  });
+}
+async function createLicense(){
+  const business = $('#lic_business').value.trim();
+  const slug = $('#lic_slug').value.trim().toLowerCase();
+  const plan = $('#lic_plan').value;
+  if (!business || !slug) { toast('نام کسب‌وکار و slug لازم‌اند.', true); return; }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) { toast('slug معتبر نیست.', true); return; }
+  if (licenses.some(l => l.slug === slug && licenseStatus(l) === 'active')) { toast('برای این slug یک لایسنس فعال وجود دارد.', true); return; }
+  const key = genLicenseKey();
+  const hash = await sha256Hex(key);
+  const now = new Date();
+  const months = LIC_PLANS[plan].months;
+  const exp = months ? new Date(now.getFullYear(), now.getMonth() + months, now.getDate()) : null;
+  const lic = { keyHash: hash, business, slug, plan, createdAt: now.toISOString(), expiresAt: exp ? exp.toISOString() : null, status: 'active' };
+  licenses.unshift(lic);
+  const btn = $('#createLicBtn'); btn.disabled = true; btn.textContent = 'در حال ذخیره...';
+  try {
+    await saveLicensesJson();
+    saveIssuedKey(hash, key);
+    await stampPageExpiry(slug, lic.expiresAt);
+    $('#licResult').classList.remove('hidden');
+    $('#licResultKey').textContent = key;
+    $('#lic_business').value = ''; $('#lic_slug').value = '';
+    renderLicenses();
+    toast('لایسنس ساخته شد — کلید را کپی کنید و برای مشتری بفرستید');
+  } catch (e) { licenses.shift(); toast('خطا: ' + e.message, true); }
+  finally { btn.disabled = false; btn.textContent = 'ساخت لایسنس'; }
+}
+/* انقضای لایسنس را روی صفحهٔ مربوطه ثبت می‌کند (صفحه نداشته باشد کاری نمی‌کند) */
+async function stampPageExpiry(slug, expiresAt){
+  try {
+    const f = await getFile(slug + '/data.json');
+    if (!f) return;
+    const d = JSON.parse(f.content);
+    const phoneObj = normalizePhone(d.phoneDigits || d.phone || '');
+    if (!phoneObj) return;
+    d.phone = phoneObj;
+    if (expiresAt) d.expiresAt = expiresAt; else delete d.expiresAt;
+    const dataToSave = { ...d, phone: phoneObj.digits };
+    delete dataToSave.phoneDigits;
+    const html = buildPageHTML(d, { avatarUrl: d.hasAvatar ? 'avatar.webp' : null });
+    await putFile(slug + '/data.json', JSON.stringify(dataToSave, null, 2), `Stamp license expiry ${slug}`, f.sha);
+    const exHtml = await getFile(slug + '/index.html');
+    await putFile(slug + '/index.html', html, `Stamp license expiry ${slug}`, exHtml ? exHtml.sha : undefined);
+  } catch (e) { toast('خطا در ثبت انقضا روی صفحه: ' + e.message, true); }
+}
+function buildExpiredHTML(name){
+  return `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${esc(name)} — غیرفعال</title><style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#eef3f6;color:#0B2A3D;font-family:'Vazirmatn',system-ui,sans-serif}.card{text-align:center;padding:32px}h1{font-size:22px}p{color:#54748a}</style></head><body><!-- data-expired="1" --><div class="card"><h1>${esc(name)}</h1><p>این صفحه موقتاً غیرفعال شده است.</p><p>برای تمدید با پشتیبانی تماس بگیرید.</p></div></body></html>`;
+}
+async function deactivatePage(slug){
+  const ex = await getFile(slug + '/index.html');
+  if (!ex) return;
+  if (ex.content.includes('data-expired="1"')) return;
+  let name = slug;
+  try {
+    const f = await getFile(slug + '/data.json');
+    if (f) name = JSON.parse(f.content).nameFa || slug;
+  } catch (e) {}
+  await putFile(slug + '/index.html', buildExpiredHTML(name), `Deactivate expired page ${slug}`, ex.sha);
+}
+async function sweepExpired(){
+  const btn = $('#sweepBtn'); btn.disabled = true; btn.textContent = 'در حال بررسی...';
+  let n = 0;
+  try {
+    for (const lic of licenses) {
+      if (licenseStatus(lic) === 'expired') { await deactivatePage(lic.slug); n++; }
+    }
+    toast(n ? faDigits(n) + ' صفحهٔ منقضی غیرفعال شد' : 'صفحهٔ منقضی پیدا نشد');
+  } catch (e) { toast('خطا: ' + e.message, true); }
+  finally { btn.disabled = false; btn.textContent = 'بررسی انقضاها و غیرفعال‌سازی'; }
+}
+async function renewLicense(hash, months){
+  const lic = licenses.find(l => l.keyHash === hash); if (!lic) return;
+  const base = lic.expiresAt && Date.parse(lic.expiresAt) > Date.now() ? new Date(lic.expiresAt) : new Date();
+  const exp = new Date(base.getFullYear(), base.getMonth() + months, base.getDate());
+  lic.expiresAt = exp.toISOString(); lic.status = 'active';
+  try {
+    await saveLicensesJson();
+    await stampPageExpiry(lic.slug, lic.expiresAt);
+    renderLicenses();
+    toast('تمدید شد و صفحه دوباره فعال شد');
+  } catch (e) { toast('خطا: ' + e.message, true); }
+}
+async function setLicenseStatus(hash, status){
+  const lic = licenses.find(l => l.keyHash === hash); if (!lic) return;
+  lic.status = status;
+  try {
+    await saveLicensesJson();
+    if (status === 'revoked') await deactivatePage(lic.slug);
+    else await stampPageExpiry(lic.slug, lic.expiresAt);
+    renderLicenses();
+    toast(status === 'revoked' ? 'لایسنس لغو و صفحه غیرفعال شد' : 'لایسنس فعال و صفحه بازنشر شد');
+  } catch (e) { toast('خطا: ' + e.message, true); }
+}
+async function deleteLicense(hash){
+  const lic = licenses.find(l => l.keyHash === hash); if (!lic) return;
+  if (!confirm(`لایسنس «${lic.business || lic.slug}» حذف شود؟ صفحه به حالت بدون انقضا برمی‌گردد.`)) return;
+  licenses = licenses.filter(l => l.keyHash !== hash);
+  try {
+    await saveLicensesJson();
+    await stampPageExpiry(lic.slug, null);
+    renderLicenses();
+    toast('لایسنس حذف شد');
+  } catch (e) { toast('خطا: ' + e.message, true); }
+}
+/* کد تغییراتی که مشتری از پنل خودش فرستاده را بارگذاری می‌کند */
+function importCustomerCode(){
+  const raw = $('#importCode').value.trim();
+  if (!raw) { toast('کد تغییرات را وارد کنید.', true); return; }
+  try {
+    const json = new TextDecoder('utf-8').decode(Uint8Array.from(atob(raw.replace(/\s/g, '')), c => c.charCodeAt(0)));
+    const d = JSON.parse(json);
+    if (!d.slug || !d.nameFa) throw new Error('کد معتبر نیست.');
+    d.phone = normalizePhone(d.phoneDigits || d.phone || '');
+    if (!d.phone) throw new Error('شمارهٔ موبایل در کد معتبر نیست.');
+    openEditor(d, !pages.some(p => p.slug === d.slug));
+    toast('تغییرات بارگذاری شد — بررسی کنید و «ذخیره و انتشار» را بزنید');
+  } catch (e) { toast('کد خوانده نشد: ' + e.message, true); }
+}
+
 /* ---------- ویرایشگر ---------- */
 const FIELD_IDS = ['nameFa', 'nameEn', 'title', 'desc', 'badge', 'phone', 'waText', 'followers',
   'instagram', 'telegram', 'threads', 'eitaa', 'rubika', 'soroush', 'bale', 'neshan',
@@ -456,6 +658,7 @@ function collectForm(){
   d.portfolio = editor.portfolio.map(p => ({ src: p.dataUrl || p.src || '', caption: p.caption || '', blob: p.blob || null }));
   d.visible = {};
   VIS_ITEMS.forEach(it => { const el = $('#vis_' + it.key); d.visible[it.key] = el ? el.checked : true; });
+  d.expiresAt = editor.expiresAt || '';
   d.hasAvatar = editor.hasAvatar;
   return d;
 }
@@ -604,7 +807,7 @@ const updatePreview = debounce(async () => {
   } catch (e) { /* پیش‌نمایش خطا را نادیده می‌گیرد؛ خطا هنگام ذخیره نمایش داده می‌شود */ }
 }, 300);
 function openEditor(d, isNew){
-  editor = { isNew, slug: d.slug, avatarBlob: null, avatarDataUrl: null, hasAvatar: !!d.hasAvatar, avatarRemoved: false, customBtns: [], services: (d.services || []).map(s => ({ ...s })), courses: (d.courses || []).map(c => ({ ...c })), reviews: (d.reviews || []).map(r => ({ ...r })), portfolio: (d.portfolio || []).map(p => ({ src: p.src || '', caption: p.caption || '', blob: null, dataUrl: null })), portfolioRemoved: [] };
+  editor = { isNew, slug: d.slug, avatarBlob: null, avatarDataUrl: null, hasAvatar: !!d.hasAvatar, avatarRemoved: false, customBtns: [], services: (d.services || []).map(s => ({ ...s })), courses: (d.courses || []).map(c => ({ ...c })), reviews: (d.reviews || []).map(r => ({ ...r })), portfolio: (d.portfolio || []).map(p => ({ src: p.src || '', caption: p.caption || '', blob: null, dataUrl: null })), portfolioRemoved: [], expiresAt: d.expiresAt || null };
   $('#editorTitle').textContent = isNew ? 'صفحهٔ جدید' : 'ویرایش: ' + (d.nameFa || d.slug);
   $('#f_slug').disabled = !isNew;
   fillForm(d);
@@ -744,6 +947,7 @@ async function savePage(){
     // data.json
     const dataToSave = { ...d, phone: d.phone.digits };
     delete dataToSave.phoneDigits;
+    if (!dataToSave.expiresAt) delete dataToSave.expiresAt;
     const exData = await getFile(slug + '/data.json');
     await putFile(slug + '/data.json', JSON.stringify(dataToSave, null, 2), `${editor.isNew ? 'Create' : 'Update'} page ${slug}`, exData ? exData.sha : undefined);
     // index.html
@@ -833,6 +1037,10 @@ function bindEvents(){
   $('#confirmCancel').onclick = () => { pendingDelete = null; $('#confirmModal').classList.add('hidden'); };
   $('#confirmOk').onclick = doDelete;
   $('#addCustomBtn').onclick = () => { editor.customBtns.push({ title: '', url: '' }); renderCustomBtns(); };
+  $('#createLicBtn').onclick = createLicense;
+  $('#sweepBtn').onclick = sweepExpired;
+  $('#importBtn').onclick = importCustomerCode;
+  $('#copyLicKeyBtn').onclick = async () => { try { await navigator.clipboard.writeText($('#licResultKey').textContent); toast('کلید کپی شد'); } catch (e) {} };
   $('#addServiceBtn').onclick = () => { editor.services.push({ title: '', price: '', duration: '' }); renderServices(); };
   $('#addCourseBtn').onclick = () => { editor.courses.push({ title: '', price: '', desc: '' }); renderCourses(); };
   $('#addReviewBtn').onclick = () => { editor.reviews.push({ name: '', text: '' }); renderReviews(); };
@@ -887,7 +1095,7 @@ async function init(){
     $('#tokenInput').value = cfg.token;
     try {
       await gh('GET', `/repos/${cfg.owner}/${cfg.repo}`);
-      updateRepoLabel(); showView('listView'); await loadPages();
+      updateRepoLabel(); showView('listView'); await loadPages(); await loadLicenses();
     } catch (e) { showView('loginView'); }
   } else showView('loginView');
 }

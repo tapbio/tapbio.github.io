@@ -129,6 +129,8 @@ footer a{color:var(--acc);text-decoration:none;font-weight:500}
 
 <script>
 (function(){
+  var exp='{{EXPIRES_AT}}';
+  if(exp){var et=Date.parse(exp);if(!isNaN(et)&&Date.now()>et){var w=document.querySelector('.wrap');if(w){w.innerHTML='<div style="padding:70px 10px;text-align:center"><h1 style="font-size:22px">این صفحه موقتاً غیرفعال شده است</h1><p style="color:var(--mut);margin-top:12px;font-size:14px;line-height:2">اعتبار این صفحه به پایان رسیده است.<br>برای تمدید با پشتیبانی تماس بگیرید.</p></div>';}return;}}
   var toast=document.getElementById('toast'),t;
   function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show');},2000);}
   var cp=document.getElementById('copyPhone');

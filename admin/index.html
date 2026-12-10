@@ -44,6 +44,35 @@
     <input id="searchInput" class="search" type="search" placeholder="جستجو بر اساس نام یا slug...">
     <div id="pagesList" class="pages-list"></div>
     <p id="emptyState" class="hint hidden">هنوز صفحه‌ای نساخته‌اید. با دکمهٔ «صفحهٔ جدید» اولین صفحه را بسازید.</p>
+
+    <!-- لایسنس‌ها -->
+    <section id="licensesCard" class="card" style="margin-top:22px">
+      <h2>لایسنس‌ها</h2>
+      <p class="hint small">برای هر مشتری یک کلید بسازید؛ مشتری با آن کلید وارد پنل خودش (<span dir="ltr">tapbio.github.io/my/</span>) می‌شود و صفحه‌اش را ویرایش می‌کند. بعد از پایان اعتبار، لینک موقتاً غیرفعال می‌شود تا تمدید کنید.</p>
+      <div class="lic-form">
+        <input id="lic_business" type="text" placeholder="نام کسب‌وکار (مثلاً آرایشگاه حمیده)">
+        <input id="lic_slug" type="text" dir="ltr" placeholder="slug (مثلاً hamidesadeghi)">
+        <select id="lic_plan">
+          <option value="1m">۱ ماهه</option>
+          <option value="3m">۳ ماهه</option>
+          <option value="6m">۶ ماهه</option>
+          <option value="12m" selected>۱ ساله</option>
+          <option value="life">دائمی</option>
+        </select>
+        <button class="btn primary" id="createLicBtn" type="button">ساخت لایسنس</button>
+      </div>
+      <div id="licResult" class="lic-result hidden">
+        <p class="hint">کلید لایسنس — فقط همین یک بار نمایش داده می‌شود، کپی کنید و برای مشتری بفرستید:</p>
+        <code id="licResultKey" dir="ltr"></code>
+        <button class="btn sm ghost" id="copyLicKeyBtn" type="button">کپی کلید</button>
+      </div>
+      <div id="licensesList" class="licenses-list"></div>
+      <button class="btn ghost" id="sweepBtn" type="button" style="margin-top:12px">بررسی انقضاها و غیرفعال‌سازی</button>
+      <h2 style="margin-top:20px">اعمال کد تغییرات مشتری</h2>
+      <p class="hint small">مشتری از پنل خودش کد تغییرات را می‌فرستد؛ آن را اینجا بچسبانید تا صفحه‌اش باز شود و منتشر کنید.</p>
+      <textarea id="importCode" rows="3" placeholder="کد تغییرات..."></textarea>
+      <button class="btn primary" id="importBtn" type="button" style="margin-top:10px">بارگذاری و ویرایش</button>
+    </section>
   </section>
 
   <!-- ویرایشگر -->

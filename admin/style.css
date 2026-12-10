@@ -115,6 +115,19 @@ legend{font-weight:600;font-size:15px;padding:0 8px}
 .toast.error{background:var(--danger)}
 .vis-group{font-size:13px;font-weight:600;margin:12px 0 8px}
 .vis-actions{display:flex;gap:8px;margin:10px 0 4px}
+.lic-form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lic-form input,.lic-form select{flex:1;min-width:140px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:13.5px;background:#fbfcfd;color:var(--ink)}
+.lic-result{margin-top:12px;padding:12px;border:1px dashed var(--acc);border-radius:12px}
+.lic-result code{font-size:15px;letter-spacing:1px;direction:ltr}
+.lic-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.lic-info{flex:1;min-width:200px}
+.lic-info b{display:block;font-size:15px}
+.lic-key{font-size:13px;background:#eef3f6;border-radius:6px;padding:2px 8px;display:inline-block;margin:4px 0}
+.lic-badge{font-size:12px;padding:4px 12px;border-radius:99px;background:#e6f4ea;color:#1e7d4f;flex:none}
+.lic-badge.expired{background:#fdeceb;color:#c0392b}
+.lic-badge.revoked{background:#eee;color:#666}
+.lic-actions{display:flex;gap:6px;flex-wrap:wrap}
+#importCode{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:13px;background:#fbfcfd;color:var(--ink);direction:ltr;resize:vertical}
 .vis-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
 .check{display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}
 .check input{accent-color:var(--acc);width:17px;height:17px;flex:none;cursor:pointer}
