@@ -74,10 +74,11 @@ legend{font-weight:600;font-size:15px;padding:0 8px}
 .avatar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .avatar-preview{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--line)}
 .file-btn{cursor:pointer}
-.color-row{display:flex;align-items:center;gap:10px}
+.color-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .color-row input[type=color]{width:52px;height:40px;border:1px solid var(--line);border-radius:10px;padding:2px;background:#fff;cursor:pointer}
 .color-row code{font-size:13px;direction:ltr}
-.theme-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.color-label{font-size:12px;color:var(--mut)}
+.theme-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .theme-card{border:2px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;cursor:pointer;transition:all .2s}
 .theme-card input{accent-color:var(--acc)}
 .theme-card b{display:block;font-size:14px}
@@ -86,6 +87,12 @@ legend{font-weight:600;font-size:15px;padding:0 8px}
 .theme-card[data-theme=dark]{background:#0B2A3D;color:#E6F8FF}
 .theme-card[data-theme=dark] span{color:#A9E4F7}
 .theme-card[data-theme=warm]{background:#fbeee6}
+.theme-card[data-theme=forest]{background:#e9f2ec}
+.theme-card[data-theme=rose]{background:#fbeef2}
+.theme-card[data-theme=lavender]{background:#f1eefb}
+.theme-card[data-theme=gold]{background:#17140c;color:#f5ead0}
+.theme-card[data-theme=gold] span{color:#b3a17a}
+.theme-card[data-theme=mono]{background:#f4f4f4}
 .custom-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
 .custom-row input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:13.5px}
 .custom-row input:first-child{flex:0 0 38%}
@@ -116,7 +123,7 @@ legend{font-weight:600;font-size:15px;padding:0 8px}
   .preview-sticky{position:static}
   .phone-frame iframe{height:560px}
   .social-grid{grid-template-columns:1fr}
-  .theme-cards{grid-template-columns:1fr}
+  .theme-cards{grid-template-columns:repeat(2,1fr)}
   .topbar{flex-wrap:wrap}
   .vis-grid{grid-template-columns:1fr}
 }

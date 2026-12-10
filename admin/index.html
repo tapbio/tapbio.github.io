@@ -168,14 +168,36 @@
         </fieldset>
 
         <fieldset class="card">
-          <legend>ظاهر</legend>
-          <label class="field"><span>رنگ اصلی</span>
-            <span class="color-row"><input id="f_accent" type="color" value="#1E7EA0"><code id="accentHex">#1E7EA0</code></span></label>
-          <div class="field"><span>قالب</span>
+          <legend>ظاهر و تم</legend>
+          <div class="field"><span>تم</span>
             <div class="theme-cards">
               <label class="theme-card" data-theme="light"><input type="radio" name="theme" value="light" checked><b>روشن</b><span>سطح نرم روشن</span></label>
               <label class="theme-card" data-theme="dark"><input type="radio" name="theme" value="dark"><b>تیره</b><span>سرمه‌ای تیره</span></label>
-              <label class="theme-card" data-theme="warm"><input type="radio" name="theme" value="warm"><b>گرم و زنانه</b><span>کرم گرم و لطیف</span></label>
+              <label class="theme-card" data-theme="warm"><input type="radio" name="theme" value="warm"><b>گرم</b><span>کرم گرم و لطیف</span></label>
+              <label class="theme-card" data-theme="forest"><input type="radio" name="theme" value="forest"><b>جنگلی</b><span>سبز ملایم</span></label>
+              <label class="theme-card" data-theme="rose"><input type="radio" name="theme" value="rose"><b>رز</b><span>صورتی ملایم</span></label>
+              <label class="theme-card" data-theme="lavender"><input type="radio" name="theme" value="lavender"><b>بنفش</b><span>یاسی ملایم</span></label>
+              <label class="theme-card" data-theme="gold"><input type="radio" name="theme" value="gold"><b>طلایی</b><span>تیره و لوکس</span></label>
+              <label class="theme-card" data-theme="mono"><input type="radio" name="theme" value="mono"><b>مینیمال</b><span>سیاه و سفید</span></label>
+            </div>
+          </div>
+          <div class="field"><span>رنگ‌ها — با انتخاب تم، رنگ‌ها به پیش‌فرض آن تم برمی‌گردند؛ بعد می‌توانید شخصی‌سازی کنید</span>
+            <span class="color-row"><input id="f_bg" type="color" value="#eef3f6"><code id="bgHex">#eef3f6</code><span class="color-label">پس‌زمینه</span></span>
+            <span class="color-row"><input id="f_ink" type="color" value="#0B2A3D"><code id="inkHex">#0B2A3D</code><span class="color-label">متن</span></span>
+            <span class="color-row"><input id="f_accent" type="color" value="#1E7EA0"><code id="accentHex">#1E7EA0</code><span class="color-label">رنگ اصلی</span></span>
+          </div>
+          <div class="field"><span>فونت</span>
+            <div class="theme-cards">
+              <label class="theme-card"><input type="radio" name="font" value="vazir" checked><b>مدرن</b><span>وزیرمتن</span></label>
+              <label class="theme-card"><input type="radio" name="font" value="lalezar"><b>گرافیکی</b><span>لاله‌زار برای تیتر</span></label>
+              <label class="theme-card"><input type="radio" name="font" value="shabnam"><b>کلاسیک</b><span>شبنم</span></label>
+            </div>
+          </div>
+          <div class="field"><span>شکل دکمه‌ها و کارت‌ها</span>
+            <div class="theme-cards">
+              <label class="theme-card"><input type="radio" name="shape" value="pill" checked><b>گرد</b><span>کپسولی</span></label>
+              <label class="theme-card"><input type="radio" name="shape" value="soft"><b>نرم</b><span>گوشه‌های ملایم</span></label>
+              <label class="theme-card"><input type="radio" name="shape" value="sharp"><b>تیز</b><span>گوشه‌های صاف</span></label>
             </div>
           </div>
         </fieldset>

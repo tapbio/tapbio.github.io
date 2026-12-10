@@ -21,19 +21,70 @@ function rgbToHex([r,g,b]){ return '#' + [r,g,b].map(v => Math.max(0, Math.min(2
 function lum(rgb){ const f = c => { c /= 255; return c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }; return 0.2126*f(rgb[0]) + 0.7152*f(rgb[1]) + 0.0722*f(rgb[2]); }
 function contrast(a, b){ const l1 = lum(hexToRgb(a)), l2 = lum(hexToRgb(b)); return (Math.max(l1,l2)+0.05) / (Math.min(l1,l2)+0.05); }
 function mix(hex, target, amt){ const a = hexToRgb(hex), t = hexToRgb(target); return rgbToHex(a.map((v,i) => v + (t[i]-v)*amt)); }
-function adjustAccent(accent, theme){
-  const bg = theme === 'dark' ? '#0B2A3D' : theme === 'warm' ? '#fbeee6' : '#eef3f6';
-  let c = /^#[0-9a-fA-F]{6}$/.test(accent) ? accent : '#1E7EA0';
-  for (let i = 0; i < 24 && contrast(c, bg) < 4.5; i++) c = theme === 'dark' ? mix(c, '#ffffff', .09) : mix(c, '#000000', .09);
-  return c;
+/* ---------- تم‌ها: ۸ تم آماده + شخصی‌سازی رنگ، فونت و شکل ---------- */
+const THEMES = {
+  light:    { label: 'روشن',   bg: '#eef3f6', ink: '#0B2A3D', accent: '#1E7EA0' },
+  dark:     { label: 'تیره',   bg: '#0B2A3D', ink: '#E6F8FF', accent: '#4DB6D6' },
+  warm:     { label: 'گرم',    bg: '#fbeee6', ink: '#402528', accent: '#9c4a2f' },
+  forest:   { label: 'جنگلی',  bg: '#e9f2ec', ink: '#14261c', accent: '#2e7d5b' },
+  rose:     { label: 'رز',     bg: '#fbeef2', ink: '#3d1424', accent: '#b8325f' },
+  lavender: { label: 'بنفش',   bg: '#f1eefb', ink: '#241a3d', accent: '#6d4fc2' },
+  gold:     { label: 'طلایی',  bg: '#17140c', ink: '#f5ead0', accent: '#c9a227' },
+  mono:     { label: 'مینیمال', bg: '#f4f4f4', ink: '#111111', accent: '#111111' }
+};
+const SHAPES = {
+  pill:  { btn: '99px', tile: '22px', card: '20px', panel: '26px', avatar: '50%' },
+  soft:  { btn: '18px', tile: '16px', card: '16px', panel: '18px', avatar: '28%' },
+  sharp: { btn: '8px',  tile: '8px',  card: '8px',  panel: '10px', avatar: '12%' }
+};
+const FONTS = {
+  vazir:   { body: "'Vazirmatn',system-ui,sans-serif", head: "'Vazirmatn',system-ui,sans-serif" },
+  lalezar: { body: "'Vazirmatn',system-ui,sans-serif", head: "'Lalezar','Vazirmatn',system-ui,sans-serif" },
+  shabnam: { body: "'Shabnam',system-ui,sans-serif", head: "'Shabnam',system-ui,sans-serif" }
+};
+function fontLinks(font){
+  const base = 'https://fonts.googleapis.com/css2?family=';
+  if (font === 'lalezar') return `<link href="${base}Vazirmatn:wght@300;400;500;600;700&family=Lalezar&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">`;
+  if (font === 'shabnam') return `<link href="${base}Shabnam:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">`;
+  return `<link href="${base}Vazirmatn:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">`;
 }
-function themeVars(theme, accent){
-  const acc = adjustAccent(accent, theme);
-  if (theme === 'dark') return `:root{--bg:#0B2A3D;--ink:#E6F8FF;--mut:#A9E4F7;--acc:${acc};--sh-d:#061826;--sh-l:#14425c;--ease:cubic-bezier(.22,1,.36,1)}`;
-  if (theme === 'warm') return `:root{--bg:#fbeee6;--ink:#402528;--mut:#9a6f68;--acc:${acc};--sh-d:#e2c8bb;--sh-l:#ffffff;--ease:cubic-bezier(.22,1,.36,1)}`;
-  return `:root{--bg:#eef3f6;--ink:#0B2A3D;--mut:#54748a;--acc:${acc};--sh-d:#c3d2dc;--sh-l:#ffffff;--ease:cubic-bezier(.22,1,.36,1)}`;
+function isDarkBg(bg){ return lum(hexToRgb(bg)) < 0.35; }
+/* رنگ را تا رسیدن به کنتراست ۴٫۵ به سمت سفید یا مشکی می‌برد — هر کدام بهتر شد */
+function adjustForContrast(c, bg){
+  if (contrast(c, bg) >= 4.5) return c;
+  let toWhite = c, toBlack = c;
+  for (let i = 0; i < 40 && contrast(toWhite, bg) < 4.5; i++) toWhite = mix(toWhite, '#ffffff', .09);
+  for (let i = 0; i < 40 && contrast(toBlack, bg) < 4.5; i++) toBlack = mix(toBlack, '#000000', .09);
+  const best = contrast(toWhite, bg) >= contrast(toBlack, bg) ? toWhite : toBlack;
+  if (contrast(best, bg) >= 4.5) return best;
+  return contrast('#ffffff', bg) >= contrast('#000000', bg) ? '#ffffff' : '#000000';
 }
-function themeColor(theme){ return theme === 'dark' ? '#0B2A3D' : theme === 'warm' ? '#fbeee6' : '#eef3f6'; }
+function adjustAccent(accent, bg){
+  const c = /^#[0-9a-fA-F]{6}$/.test(accent) ? accent : '#1E7EA0';
+  return adjustForContrast(c, bg);
+}
+function adjustInk(ink, bg, dark){
+  const c = /^#[0-9a-fA-F]{6}$/.test(ink) ? ink : (dark ? '#E6F8FF' : '#0B2A3D');
+  return adjustForContrast(c, bg);
+}
+/* همهٔ متغیرهای ظاهری صفحه از روی دادهٔ صفحه (تم + رنگ‌های سفارشی + فونت + شکل) ساخته می‌شود */
+function themeVars(d){
+  const preset = THEMES[d.theme] || THEMES.light;
+  const bg = /^#[0-9a-fA-F]{6}$/.test(d.bgColor || '') ? d.bgColor : preset.bg;
+  const dark = isDarkBg(bg);
+  const ink = adjustInk(d.inkColor || preset.ink, bg, dark);
+  const acc = adjustAccent(d.accent || preset.accent, bg, dark);
+  const mut = mix(ink, bg, 0.45);
+  const shD = mix(bg, '#000000', dark ? 0.45 : 0.13);
+  const shL = mix(bg, '#ffffff', dark ? 0.18 : 0.85);
+  const shape = SHAPES[d.shape] || SHAPES.pill;
+  const font = FONTS[d.font] || FONTS.vazir;
+  return `:root{--bg:${bg};--ink:${ink};--mut:${mut};--acc:${acc};--sh-d:${shD};--sh-l:${shL};--font-body:${font.body};--font-head:${font.head};--r-btn:${shape.btn};--r-tile:${shape.tile};--r-card:${shape.card};--r-panel:${shape.panel};--r-avatar:${shape.avatar};--ease:cubic-bezier(.22,1,.36,1)}`;
+}
+function themeColor(d){
+  const preset = THEMES[d.theme] || THEMES.light;
+  return /^#[0-9a-fA-F]{6}$/.test(d.bgColor || '') ? d.bgColor : preset.bg;
+}
 
 /* ---------- شماره موبایل ---------- */
 function normalizePhone(raw){
@@ -241,8 +292,9 @@ function buildPageHTML(d, opts){
 
   let html = templateText;
   const rep = {
-    '{{THEME_VARS}}': themeVars(d.theme, d.accent),
-    '{{THEME_COLOR}}': themeColor(d.theme),
+    '{{THEME_VARS}}': themeVars(d),
+    '{{THEME_COLOR}}': themeColor(d),
+    '{{FONT_LINKS}}': fontLinks(d.font || 'vazir'),
     '{{TITLE_TAG}}': titleTag,
     '{{META_DESC}}': metaDesc,
     '{{PAGE_URL}}': pageUrl(d.slug),
@@ -382,14 +434,19 @@ function blankData(){
     waText: '', followers: '', instagram: '', telegram: '', threads: '', eitaa: '', rubika: '',
     soroush: '', bale: '', neshan: '', address: '', hours: '', about: '', announcement: '',
     services: [], portfolio: [], courses: [], reviews: [], visible: {},
-    accent: '#1E7EA0', theme: 'light', customBtns: [], hasAvatar: false };
+    accent: '#1E7EA0', bgColor: '', inkColor: '', font: 'vazir', shape: 'pill',
+    theme: 'light', customBtns: [], hasAvatar: false };
 }
 function collectForm(){
   const d = blankData();
   FIELD_IDS.forEach(k => { d[k] = $('#f_' + k).value.trim(); });
   d.slug = $('#f_slug').value.trim().toLowerCase();
   d.accent = $('#f_accent').value;
+  d.bgColor = $('#f_bg').value;
+  d.inkColor = $('#f_ink').value;
   d.theme = (document.querySelector('input[name=theme]:checked') || {}).value || 'light';
+  d.font = (document.querySelector('input[name=font]:checked') || {}).value || 'vazir';
+  d.shape = (document.querySelector('input[name=shape]:checked') || {}).value || 'pill';
   d.followers = d.followers ? parseInt(enDigits(d.followers), 10) || '' : '';
   d.phone = normalizePhone(d.phone);
   d.customBtns = editor.customBtns.filter(b => b.title && b.url).map(b => ({ title: b.title, url: b.url }));
@@ -406,10 +463,19 @@ function fillForm(d){
   FIELD_IDS.forEach(k => { const el = $('#f_' + k); if (el) el.value = d[k] ?? ''; });
   VIS_ITEMS.forEach(it => { const el = $('#vis_' + it.key); if (el) el.checked = isVisible(d, it.key); });
   $('#f_slug').value = d.slug || '';
-  $('#f_accent').value = d.accent || '#1E7EA0';
-  $('#accentHex').textContent = d.accent || '#1E7EA0';
+  const preset = THEMES[d.theme] || THEMES.light;
+  $('#f_accent').value = d.accent || preset.accent;
+  $('#f_bg').value = d.bgColor || preset.bg;
+  $('#f_ink').value = d.inkColor || preset.ink;
+  $('#accentHex').textContent = $('#f_accent').value;
+  $('#bgHex').textContent = $('#f_bg').value;
+  $('#inkHex').textContent = $('#f_ink').value;
   const radio = document.querySelector(`input[name=theme][value="${d.theme || 'light'}"]`);
   if (radio) radio.checked = true;
+  const fontRadio = document.querySelector(`input[name=font][value="${d.font || 'vazir'}"]`);
+  if (fontRadio) fontRadio.checked = true;
+  const shapeRadio = document.querySelector(`input[name=shape][value="${d.shape || 'pill'}"]`);
+  if (shapeRadio) shapeRadio.checked = true;
   editor.customBtns = (d.customBtns || []).map(b => ({ ...b }));
   renderCustomBtns();
   renderListEditors();
@@ -782,6 +848,14 @@ function bindEvents(){
     e.target.value = '';
   };
   $('#f_accent').oninput = e => { $('#accentHex').textContent = e.target.value; updatePreview(); };
+  $('#f_bg').oninput = e => { $('#bgHex').textContent = e.target.value; updatePreview(); };
+  $('#f_ink').oninput = e => { $('#inkHex').textContent = e.target.value; updatePreview(); };
+  $$('input[name=theme]').forEach(r => r.addEventListener('change', () => {
+    const preset = THEMES[r.value] || THEMES.light;
+    $('#f_bg').value = preset.bg; $('#f_ink').value = preset.ink; $('#f_accent').value = preset.accent;
+    $('#bgHex').textContent = preset.bg; $('#inkHex').textContent = preset.ink; $('#accentHex').textContent = preset.accent;
+    updatePreview();
+  }));
   $('#f_avatar').onchange = async e => {
     const file = e.target.files[0]; if (!file) return;
     try {
