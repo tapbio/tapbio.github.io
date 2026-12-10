@@ -114,6 +114,7 @@ legend{font-weight:600;font-size:15px;padding:0 8px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.error{background:var(--danger)}
 .vis-group{font-size:13px;font-weight:600;margin:12px 0 8px}
+.vis-actions{display:flex;gap:8px;margin:10px 0 4px}
 .vis-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
 .check{display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}
 .check input{accent-color:var(--acc);width:17px;height:17px;flex:none;cursor:pointer}

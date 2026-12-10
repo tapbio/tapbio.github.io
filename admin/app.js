@@ -239,7 +239,7 @@ function buildPageHTML(d, opts){
     ? `<a class="btn btn-primary" href="${waUrl}" target="_blank" rel="noopener">${ICONS.whatsapp}رزرو نوبت در واتساپ</a>` : '';
 
   const avatarBlock = avatarSrc
-    ? `<img src="${esc(avatarSrc)}" alt="${esc(d.nameFa)}">`
+    ? `<img src="${esc(avatarSrc)}" alt="${esc(d.nameFa)}" decoding="async">`
     : `<div class="avatar-initials">${esc(d.nameFa.trim().charAt(0))}</div>`;
   const nameEnBlock = d.nameEn ? `<div class="latin">${esc(d.nameEn.toUpperCase())}</div>` : '';
   const roleBlock = d.title ? `<p class="role"><b>${esc(d.title)}</b>${d.desc ? ' · ' + esc(d.desc) : ''}</p>` : (d.desc ? `<p class="role">${esc(d.desc)}</p>` : '');
@@ -252,7 +252,7 @@ function buildPageHTML(d, opts){
   if (d.instagram && isVisible(d, 'instagram')) tiles.push(`<a class="tile" href="${SOCIAL_LINKS.instagram(d.instagram)}" target="_blank" rel="noopener">${ICONS.instagram}اینستاگرام</a>`);
   if (d.threads && isVisible(d, 'threads')) tiles.push(`<a class="tile" href="${SOCIAL_LINKS.threads(d.threads)}" target="_blank" rel="noopener">${ICONS.threads}تردز</a>`);
   if (d.neshan && isVisible(d, 'neshan')) tiles.push(`<a class="tile" href="${esc(d.neshan)}" target="_blank" rel="noopener">${ICONS.pin}مسیریابی با نشان</a>`);
-  if (isVisible(d, 'share')) tiles.push(`<button class="tile" type="button" id="shareBtn">${ICONS.share}اشتراک‌گذاری</button>`);
+  if (isVisible(d, 'share')) tiles.push(`<button class="tile" type="button" id="shareBtn" aria-label="اشتراک‌گذاری">${ICONS.share}اشتراک‌گذاری</button>`);
   if (isVisible(d, 'vcard')) tiles.push(`<a class="tile" href="contact.vcf" download>${ICONS.contact}ذخیرهٔ مخاطب</a>`);
 
   const msgs = [];
@@ -282,7 +282,7 @@ function buildPageHTML(d, opts){
     ? `<div class="sec"><h2>آدرس و ساعت کاری</h2><div class="contact">${contactRows.join('')}${(d.neshan && isVisible(d, 'neshan')) ? `<a class="btn neshan-btn" href="${esc(d.neshan)}" target="_blank" rel="noopener">${ICONS.pin}مسیریابی با نشان</a>` : ''}</div></div>` : '';
 
   const phoneBlock = isVisible(d, 'phone')
-    ? `<button class="phone" type="button" id="copyPhone">${esc(d.phone.display)} · کپی شماره</button>` : '';
+    ? `<button class="phone" type="button" id="copyPhone" aria-label="کپی شماره تلفن">${esc(d.phone.display)} · کپی شماره</button>` : '';
 
   const ogTags = absAvatar
     ? `<meta property="og:image" content="${absAvatar}">\n<meta property="og:image:width" content="400">\n<meta property="og:image:height" content="400">` : '';
@@ -856,6 +856,8 @@ function bindEvents(){
     $('#bgHex').textContent = preset.bg; $('#inkHex').textContent = preset.ink; $('#accentHex').textContent = preset.accent;
     updatePreview();
   }));
+  $('#visShowAll').onclick = () => { VIS_ITEMS.forEach(it => { const el = $('#vis_' + it.key); if (el) el.checked = true; }); updatePreview(); };
+  $('#visHideAll').onclick = () => { VIS_ITEMS.forEach(it => { const el = $('#vis_' + it.key); if (el) el.checked = false; }); updatePreview(); };
   $('#f_avatar').onchange = async e => {
     const file = e.target.files[0]; if (!file) return;
     try {
