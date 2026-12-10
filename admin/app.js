@@ -55,6 +55,7 @@ const ICONS = {
   pin: '<svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 8.5c0 5.25 7 13 7 13s7-7.75 7-13C19 5.13 15.87 2 12 2zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
   share: '<svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>',
   contact: '<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>',
   eitaa: '<svg viewBox="0 0 24 24"><path d="M21.9 4.6L18.8 19c-.23 1-.83 1.24-1.68.78l-4.65-3.43-2.24 2.16c-.25.25-.46.46-.94.46l.33-4.7L18.1 6.9c.37-.33-.08-.51-.58-.18L7 13.2 2.4 11.75c-1-.31-1.02-1-.21-1.48L20.2 3.8c.83-.3 1.55.2 1.7.8z"/></svg>',
   rubika: '<svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
   soroush: '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -173,7 +174,7 @@ function buildPageHTML(d, opts){
   tiles.push(`<a class="tile" href="tel:${d.phone.intl}">${ICONS.phone}تماس</a>`);
   if (d.instagram) tiles.push(`<a class="tile" href="${SOCIAL_LINKS.instagram(d.instagram)}" target="_blank" rel="noopener">${ICONS.instagram}اینستاگرام</a>`);
   if (d.threads) tiles.push(`<a class="tile" href="${SOCIAL_LINKS.threads(d.threads)}" target="_blank" rel="noopener">${ICONS.threads}تردز</a>`);
-  if (d.maps) tiles.push(`<a class="tile" href="${esc(d.maps)}" target="_blank" rel="noopener">${ICONS.pin}مسیریابی</a>`);
+  if (d.neshan) tiles.push(`<a class="tile" href="${esc(d.neshan)}" target="_blank" rel="noopener">${ICONS.pin}مسیریابی با نشان</a>`);
   tiles.push(`<button class="tile" type="button" id="shareBtn">${ICONS.share}اشتراک‌گذاری</button>`);
   tiles.push(`<a class="tile" href="contact.vcf" download>${ICONS.contact}ذخیرهٔ مخاطب</a>`);
 
@@ -187,10 +188,21 @@ function buildPageHTML(d, opts){
   const customBlock = (d.customBtns && d.customBtns.length)
     ? d.customBtns.map(b => `<a class="btn custom-btn" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a>`).join('\n  ') : '';
 
-  const badges = [];
-  if (d.enamadLink) badges.push(`<a class="badge" href="${esc(d.enamadLink)}" target="_blank" rel="noopener"><b>eNAMAD</b><span>${d.enamadCode ? 'کد: ' + esc(d.enamadCode) : 'نماد اعتماد الکترونیکی'}</span></a>`);
-  if (d.samandehiLink) badges.push(`<a class="badge" href="${esc(d.samandehiLink)}" target="_blank" rel="noopener"><b>ساماندهی</b><span>${d.samandehiCode ? 'کد: ' + esc(d.samandehiCode) : 'رسانه‌های دیجیتال'}</span></a>`);
-  const badgesBlock = badges.length ? `<div class="badges">${badges.join('')}</div>` : '';
+  const announceBar = d.announcement ? `<div class="announce">${esc(d.announcement)}</div>` : '';
+  const servicesBlock = (d.services && d.services.length)
+    ? `<div class="sec"><h2>خدمات و قیمت‌ها</h2><div class="svc">${d.services.map(s => `<div class="svc-row"><div><b>${esc(s.title)}</b></div>${(s.price || s.duration) ? `<div class="svc-price">${esc(s.price || '')}${s.duration ? `<small>${esc(s.duration)}</small>` : ''}</div>` : ''}</div>`).join('')}</div></div>` : '';
+  const portfolioBlock = (d.portfolio && d.portfolio.length)
+    ? `<div class="sec"><h2>نمونه‌کارها</h2><div class="pf-grid">${d.portfolio.map(p => `<figure class="pf-item"><img src="${esc(p.src)}" alt="${esc(p.caption || d.nameFa)}" loading="lazy">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div></div>` : '';
+  const coursesBlock = (d.courses && d.courses.length)
+    ? `<div class="sec"><h2>دوره‌های آموزشی</h2><div class="course">${d.courses.map(c => `<div class="course-row"><b>${esc(c.title)}</b>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}${c.price ? `<div class="c-price">${esc(c.price)}</div>` : ''}</div>`).join('')}</div></div>` : '';
+  const reviewsBlock = (d.reviews && d.reviews.length)
+    ? `<div class="sec"><h2>نظر مشتری‌ها</h2><div class="rev">${d.reviews.map(r => `<div class="rev-row"><p>«${esc(r.text)}»</p><b>— ${esc(r.name)}</b></div>`).join('')}</div></div>` : '';
+  const aboutBlock = d.about ? `<div class="sec"><h2>درباره</h2><p class="about-p">${esc(d.about)}</p></div>` : '';
+  const contactRows = [];
+  if (d.address) contactRows.push(`<div class="c-row">${ICONS.pin}<span>${esc(d.address)}</span></div>`);
+  if (d.hours) contactRows.push(`<div class="c-row">${ICONS.clock}<span>${esc(d.hours)}</span></div>`);
+  const contactBlock = (contactRows.length || d.neshan)
+    ? `<div class="sec"><h2>آدرس و ساعت کاری</h2><div class="contact">${contactRows.join('')}${d.neshan ? `<a class="btn neshan-btn" href="${esc(d.neshan)}" target="_blank" rel="noopener">${ICONS.pin}مسیریابی با نشان</a>` : ''}</div></div>` : '';
 
   const ogTags = absAvatar
     ? `<meta property="og:image" content="${absAvatar}">\n<meta property="og:image:width" content="400">\n<meta property="og:image:height" content="400">` : '';
@@ -219,9 +231,15 @@ function buildPageHTML(d, opts){
     '{{ICON_TILES}}': tiles.join(''),
     '{{IRAN_BLOCK}}': iranBlock,
     '{{CUSTOM_BLOCK}}': customBlock,
+    '{{ANNOUNCE_BAR}}': announceBar,
+    '{{SERVICES_BLOCK}}': servicesBlock,
+    '{{PORTFOLIO_BLOCK}}': portfolioBlock,
+    '{{COURSES_BLOCK}}': coursesBlock,
+    '{{REVIEWS_BLOCK}}': reviewsBlock,
+    '{{ABOUT_BLOCK}}': aboutBlock,
+    '{{CONTACT_BLOCK}}': contactBlock,
     '{{PHONE_DISPLAY}}': d.phone.display,
-    '{{PHONE_DIGITS}}': d.phone.digits,
-    '{{BADGES_BLOCK}}': badgesBlock
+    '{{PHONE_DIGITS}}': d.phone.digits
   };
   Object.keys(rep).forEach(k => { html = html.split(k).join(rep[k]); });
   return html;
@@ -328,13 +346,14 @@ function upsertPageEntry(slug, name){
 
 /* ---------- ویرایشگر ---------- */
 const FIELD_IDS = ['nameFa', 'nameEn', 'title', 'desc', 'badge', 'phone', 'waText', 'followers',
-  'instagram', 'telegram', 'threads', 'eitaa', 'rubika', 'soroush', 'bale', 'maps',
-  'enamadLink', 'enamadCode', 'samandehiLink', 'samandehiCode'];
+  'instagram', 'telegram', 'threads', 'eitaa', 'rubika', 'soroush', 'bale', 'neshan',
+  'address', 'hours', 'about', 'announcement'];
 function blankData(){
   return { nameFa: '', nameEn: '', title: '', desc: '', badge: '', slug: '', phone: null,
     waText: '', followers: '', instagram: '', telegram: '', threads: '', eitaa: '', rubika: '',
-    soroush: '', bale: '', maps: '', enamadLink: '', enamadCode: '', samandehiLink: '',
-    samandehiCode: '', accent: '#1E7EA0', theme: 'light', customBtns: [], hasAvatar: false };
+    soroush: '', bale: '', neshan: '', address: '', hours: '', about: '', announcement: '',
+    services: [], portfolio: [], courses: [], reviews: [],
+    accent: '#1E7EA0', theme: 'light', customBtns: [], hasAvatar: false };
 }
 function collectForm(){
   const d = blankData();
@@ -345,6 +364,10 @@ function collectForm(){
   d.followers = d.followers ? parseInt(enDigits(d.followers), 10) || '' : '';
   d.phone = normalizePhone(d.phone);
   d.customBtns = editor.customBtns.filter(b => b.title && b.url).map(b => ({ title: b.title, url: b.url }));
+  d.services = editor.services.filter(s => s.title).map(s => ({ title: s.title, price: s.price || '', duration: s.duration || '' }));
+  d.courses = editor.courses.filter(c => c.title).map(c => ({ title: c.title, price: c.price || '', desc: c.desc || '' }));
+  d.reviews = editor.reviews.filter(r => r.name && r.text).map(r => ({ name: r.name, text: r.text }));
+  d.portfolio = editor.portfolio.map(p => ({ src: p.dataUrl || p.src || '', caption: p.caption || '', blob: p.blob || null }));
   d.hasAvatar = editor.hasAvatar;
   return d;
 }
@@ -357,6 +380,7 @@ function fillForm(d){
   if (radio) radio.checked = true;
   editor.customBtns = (d.customBtns || []).map(b => ({ ...b }));
   renderCustomBtns();
+  renderListEditors();
   if (d.hasAvatar) setAvatarPreview(pageUrl(d.slug) + 'avatar.webp'); else setAvatarPreview(null);
 }
 function setAvatarPreview(src){
@@ -383,6 +407,86 @@ function renderCustomBtns(){
     box.appendChild(row);
   });
 }
+/* ---------- ویرایشگر لیست‌ها: خدمات، دوره‌ها، نظرات، نمونه‌کار ---------- */
+function renderListEditors(){
+  renderServices(); renderCourses(); renderReviews(); renderPortfolio();
+}
+function renderServices(){
+  const box = $('#servicesRows'); box.innerHTML = '';
+  editor.services.forEach((s, i) => {
+    const row = document.createElement('div'); row.className = 'list-row';
+    row.innerHTML = `
+      <input type="text" placeholder="نام خدمت" value="${esc(s.title || '')}">
+      <input type="text" placeholder="قیمت" value="${esc(s.price || '')}">
+      <input type="text" placeholder="مدت (مثل ۲ ساعت)" value="${esc(s.duration || '')}">
+      <button class="icon-btn" type="button" title="بالا" ${i === 0 ? 'disabled' : ''}>↑</button>
+      <button class="icon-btn" type="button" title="پایین" ${i === editor.services.length - 1 ? 'disabled' : ''}>↓</button>
+      <button class="icon-btn danger" type="button" title="حذف">✕</button>`;
+    const [tInput, pInput, dInput, upBtn, downBtn, delBtn] = row.querySelectorAll('input, button');
+    tInput.oninput = () => { s.title = tInput.value; updatePreview(); };
+    pInput.oninput = () => { s.price = pInput.value; updatePreview(); };
+    dInput.oninput = () => { s.duration = dInput.value; updatePreview(); };
+    upBtn.onclick = () => { [editor.services[i-1], editor.services[i]] = [editor.services[i], editor.services[i-1]]; renderServices(); updatePreview(); };
+    downBtn.onclick = () => { [editor.services[i+1], editor.services[i]] = [editor.services[i], editor.services[i+1]]; renderServices(); updatePreview(); };
+    delBtn.onclick = () => { editor.services.splice(i, 1); renderServices(); updatePreview(); };
+    box.appendChild(row);
+  });
+}
+function renderCourses(){
+  const box = $('#coursesRows'); box.innerHTML = '';
+  editor.courses.forEach((c, i) => {
+    const row = document.createElement('div'); row.className = 'list-row';
+    row.innerHTML = `
+      <input type="text" placeholder="نام دوره" value="${esc(c.title || '')}">
+      <input type="text" placeholder="قیمت" value="${esc(c.price || '')}">
+      <input type="text" placeholder="توضیح کوتاه" value="${esc(c.desc || '')}">
+      <button class="icon-btn" type="button" title="بالا" ${i === 0 ? 'disabled' : ''}>↑</button>
+      <button class="icon-btn" type="button" title="پایین" ${i === editor.courses.length - 1 ? 'disabled' : ''}>↓</button>
+      <button class="icon-btn danger" type="button" title="حذف">✕</button>`;
+    const [tInput, pInput, dInput, upBtn, downBtn, delBtn] = row.querySelectorAll('input, button');
+    tInput.oninput = () => { c.title = tInput.value; updatePreview(); };
+    pInput.oninput = () => { c.price = pInput.value; updatePreview(); };
+    dInput.oninput = () => { c.desc = dInput.value; updatePreview(); };
+    upBtn.onclick = () => { [editor.courses[i-1], editor.courses[i]] = [editor.courses[i], editor.courses[i-1]]; renderCourses(); updatePreview(); };
+    downBtn.onclick = () => { [editor.courses[i+1], editor.courses[i]] = [editor.courses[i], editor.courses[i+1]]; renderCourses(); updatePreview(); };
+    delBtn.onclick = () => { editor.courses.splice(i, 1); renderCourses(); updatePreview(); };
+    box.appendChild(row);
+  });
+}
+function renderReviews(){
+  const box = $('#reviewsRows'); box.innerHTML = '';
+  editor.reviews.forEach((r, i) => {
+    const row = document.createElement('div'); row.className = 'list-row';
+    row.innerHTML = `
+      <input type="text" placeholder="نام مشتری" value="${esc(r.name || '')}">
+      <input type="text" placeholder="متن نظر" value="${esc(r.text || '')}">
+      <button class="icon-btn" type="button" title="بالا" ${i === 0 ? 'disabled' : ''}>↑</button>
+      <button class="icon-btn" type="button" title="پایین" ${i === editor.reviews.length - 1 ? 'disabled' : ''}>↓</button>
+      <button class="icon-btn danger" type="button" title="حذف">✕</button>`;
+    const [nInput, tInput, upBtn, downBtn, delBtn] = row.querySelectorAll('input, button');
+    nInput.oninput = () => { r.name = nInput.value; updatePreview(); };
+    tInput.oninput = () => { r.text = tInput.value; updatePreview(); };
+    upBtn.onclick = () => { [editor.reviews[i-1], editor.reviews[i]] = [editor.reviews[i], editor.reviews[i-1]]; renderReviews(); updatePreview(); };
+    downBtn.onclick = () => { [editor.reviews[i+1], editor.reviews[i]] = [editor.reviews[i], editor.reviews[i+1]]; renderReviews(); updatePreview(); };
+    delBtn.onclick = () => { editor.reviews.splice(i, 1); renderReviews(); updatePreview(); };
+    box.appendChild(row);
+  });
+}
+function renderPortfolio(){
+  const box = $('#portfolioGrid'); box.innerHTML = '';
+  editor.portfolio.forEach((p, i) => {
+    const src = p.dataUrl || (p.src ? pageUrl(editor.slug) + p.src : '');
+    const div = document.createElement('div'); div.className = 'pf-edit';
+    div.innerHTML = `${src ? `<img src="${esc(src)}" alt="">` : '<span class="pf-empty">بدون عکس</span>'}<input type="text" placeholder="توضیح عکس (اختیاری)" value="${esc(p.caption || '')}"><button class="icon-btn danger" type="button" title="حذف">✕</button>`;
+    const [capInput, delBtn] = div.querySelectorAll('input, button');
+    capInput.oninput = () => { p.caption = capInput.value; updatePreview(); };
+    delBtn.onclick = () => {
+      if (p.src) editor.portfolioRemoved.push(p.src);
+      editor.portfolio.splice(i, 1); renderPortfolio(); updatePreview();
+    };
+    box.appendChild(div);
+  });
+}
 function validateSlug(slug, isNew){
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return 'slug فقط حروف کوچک انگلیسی، عدد و خط تیره باشد (بدون فاصله و خط تیره در ابتدا/انتها).';
   if (isNew && pages.some(p => p.slug === slug)) return 'این slug تکراری است؛ یکی دیگر انتخاب کنید.';
@@ -402,7 +506,7 @@ const updatePreview = debounce(async () => {
   } catch (e) { /* پیش‌نمایش خطا را نادیده می‌گیرد؛ خطا هنگام ذخیره نمایش داده می‌شود */ }
 }, 300);
 function openEditor(d, isNew){
-  editor = { isNew, slug: d.slug, avatarBlob: null, avatarDataUrl: null, hasAvatar: !!d.hasAvatar, avatarRemoved: false, customBtns: [] };
+  editor = { isNew, slug: d.slug, avatarBlob: null, avatarDataUrl: null, hasAvatar: !!d.hasAvatar, avatarRemoved: false, customBtns: [], services: (d.services || []).map(s => ({ ...s })), courses: (d.courses || []).map(c => ({ ...c })), reviews: (d.reviews || []).map(r => ({ ...r })), portfolio: (d.portfolio || []).map(p => ({ src: p.src || '', caption: p.caption || '', blob: null, dataUrl: null })), portfolioRemoved: [] };
   $('#editorTitle').textContent = isNew ? 'صفحهٔ جدید' : 'ویرایش: ' + (d.nameFa || d.slug);
   $('#f_slug').disabled = !isNew;
   fillForm(d);
@@ -440,6 +544,16 @@ async function openDuplicate(slug){
       editor.hasAvatar = true;
       setAvatarPreview(editor.avatarDataUrl);
     }
+    for (const it of (d.portfolio || [])) {
+      if (!it.src) continue;
+      const rawP = await getFileRaw(slug + '/' + it.src);
+      if (rawP) {
+        const bytes = Uint8Array.from(atob(rawP.b64), c => c.charCodeAt(0));
+        const item = editor.portfolio.find(x => x.src === it.src);
+        if (item) { item.blob = new Blob([bytes], { type: 'image/webp' }); item.dataUrl = 'data:image/webp;base64,' + rawP.b64; item.src = ''; }
+      }
+    }
+    renderPortfolio();
     updatePreview();
   } catch (e) { toast('خطا در کپی گرفتن: ' + e.message, true); }
 }
@@ -455,6 +569,27 @@ function processAvatar(file){
       canvas.width = 400; canvas.height = 400;
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, sx, sy, side, side, 0, 0, 400, 400);
+      canvas.toBlob(b => {
+        if (!b) return reject(new Error('فشرده‌سازی عکس ناموفق بود.'));
+        resolve({ blob: b, dataUrl: canvas.toDataURL('image/webp', 0.85) });
+      }, 'image/webp', 0.85);
+    };
+    img.onerror = () => reject(new Error('خواندن فایل عکس ناموفق بود.'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+/* ---------- عکس نمونه‌کار: تغییر اندازه + WebP ---------- */
+function processPortfolio(file){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 800 / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       canvas.toBlob(b => {
         if (!b) return reject(new Error('فشرده‌سازی عکس ناموفق بود.'));
         resolve({ blob: b, dataUrl: canvas.toDataURL('image/webp', 0.85) });
@@ -490,6 +625,24 @@ async function savePage(){
       if (ex) await deleteFile(slug + '/avatar.webp', ex.sha, `Remove avatar for ${slug}`);
       d.hasAvatar = false;
     }
+    // نمونه‌کارها
+    const keptNums = d.portfolio.filter(p => p.src && /^portfolio-\d+\.webp$/.test(p.src)).map(p => parseInt(p.src.match(/(\d+)/)[1], 10));
+    let nextPf = keptNums.length ? Math.max(...keptNums) + 1 : 1;
+    const storagePortfolio = [];
+    for (const p of d.portfolio) {
+      if (p.blob) {
+        const fname = 'portfolio-' + (nextPf++) + '.webp';
+        await putBinary(slug + '/' + fname, p.blob, `Upload portfolio ${slug}`, undefined);
+        storagePortfolio.push({ src: fname, caption: p.caption || '' });
+      } else if (p.src) {
+        storagePortfolio.push({ src: p.src, caption: p.caption || '' });
+      }
+    }
+    for (const fname of editor.portfolioRemoved) {
+      const ex = await getFileRaw(slug + '/' + fname);
+      if (ex) await deleteFile(slug + '/' + fname, ex.sha, `Remove portfolio ${slug}`);
+    }
+    d.portfolio = storagePortfolio;
     // data.json
     const dataToSave = { ...d, phone: d.phone.digits };
     delete dataToSave.phoneDigits;
@@ -526,7 +679,15 @@ async function doDelete(){
   $('#confirmModal').classList.add('hidden');
   toast('در حال حذف...');
   try {
-    for (const f of ['index.html', 'data.json', 'avatar.webp', 'contact.vcf']) {
+    const files = ['index.html', 'data.json', 'avatar.webp', 'contact.vcf'];
+    try {
+      const df = await getFile(p.slug + '/data.json');
+      if (df) {
+        const dd = JSON.parse(df.content);
+        (dd.portfolio || []).forEach(it => { if (it.src) files.push(it.src); });
+      }
+    } catch (e) {}
+    for (const f of files) {
       const ex = await getFile(p.slug + '/' + f);
       if (ex) await deleteFile(p.slug + '/' + f, ex.sha, `Delete ${p.slug}/${f}`);
     }
@@ -574,6 +735,20 @@ function bindEvents(){
   $('#confirmCancel').onclick = () => { pendingDelete = null; $('#confirmModal').classList.add('hidden'); };
   $('#confirmOk').onclick = doDelete;
   $('#addCustomBtn').onclick = () => { editor.customBtns.push({ title: '', url: '' }); renderCustomBtns(); };
+  $('#addServiceBtn').onclick = () => { editor.services.push({ title: '', price: '', duration: '' }); renderServices(); };
+  $('#addCourseBtn').onclick = () => { editor.courses.push({ title: '', price: '', desc: '' }); renderCourses(); };
+  $('#addReviewBtn').onclick = () => { editor.reviews.push({ name: '', text: '' }); renderReviews(); };
+  $('#f_portfolio').onchange = async e => {
+    const files = Array.from(e.target.files || []);
+    for (const file of files) {
+      try {
+        const { blob, dataUrl } = await processPortfolio(file);
+        editor.portfolio.push({ src: '', caption: '', blob, dataUrl });
+      } catch (err) { toast(err.message, true); }
+    }
+    renderPortfolio(); updatePreview();
+    e.target.value = '';
+  };
   $('#f_accent').oninput = e => { $('#accentHex').textContent = e.target.value; updatePreview(); };
   $('#f_avatar').onchange = async e => {
     const file = e.target.files[0]; if (!file) return;

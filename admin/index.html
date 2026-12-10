@@ -86,6 +86,39 @@
         </fieldset>
 
         <fieldset class="card">
+          <legend>خدمات و قیمت‌ها</legend>
+          <div id="servicesRows"></div>
+          <button class="btn ghost" id="addServiceBtn" type="button">+ افزودن خدمت</button>
+          <p class="hint small">هر خدمت: نام، قیمت و مدت. خالی بماند این بخش نمایش داده نمی‌شود.</p>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>نمونه‌کارها</legend>
+          <div id="portfolioGrid" class="pf-grid"></div>
+          <label class="btn ghost file-btn">افزودن عکس نمونه‌کار<input id="f_portfolio" type="file" accept="image/*" multiple hidden></label>
+          <p class="hint small">هر عکس به WebP حداکثر ۸۰۰ پیکسل فشرده و به‌صورت فایل جدا (<code>portfolio-N.webp</code>) ذخیره می‌شود. فقط عکس واقعی کار خودتان را بگذارید.</p>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>دوره‌های آموزشی</legend>
+          <div id="coursesRows"></div>
+          <button class="btn ghost" id="addCourseBtn" type="button">+ افزودن دوره</button>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>نظرات مشتری‌ها</legend>
+          <div id="reviewsRows"></div>
+          <button class="btn ghost" id="addReviewBtn" type="button">+ افزودن نظر</button>
+          <p class="hint small">فقط نظر واقعی با نام واقعی مشتری را بنویسید.</p>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>درباره و اطلاع‌رسانی</legend>
+          <label class="field"><span>درباره</span><textarea id="f_about" rows="3" placeholder="چند جمله دربارهٔ کسب‌وکار، سابقه و تخصص..."></textarea></label>
+          <label class="field"><span>بنر اطلاع‌رسانی (اختیاری)</span><input id="f_announcement" type="text" placeholder="مثلاً: تخفیف ویژهٔ این هفته"></label>
+        </fieldset>
+
+        <fieldset class="card">
           <legend>شبکه‌های اجتماعی — فقط نام کاربری</legend>
           <div class="social-grid">
             <label class="field"><span>اینستاگرام</span><input id="f_instagram" type="text" dir="ltr" placeholder="hamideh.sadeghi_beauty"></label>
@@ -99,14 +132,11 @@
         </fieldset>
 
         <fieldset class="card">
-          <legend>مکان و نشان‌ها</legend>
-          <label class="field"><span>آدرس یا لینک گوگل مپس</span><input id="f_maps" type="text" dir="ltr" placeholder="تهران، خیابان ... یا https://maps.google.com/?q=...">
-            <span class="hint small">اگر خالی باشد، دکمهٔ مسیریابی اصلاً نمایش داده نمی‌شود.</span></label>
-          <label class="field"><span>لینک واقعی اینماد</span><input id="f_enamadLink" type="url" dir="ltr" placeholder="https://trustseal.enamad.ir/?id=..."></label>
-          <label class="field"><span>کد اینماد (اختیاری)</span><input id="f_enamadCode" type="text" dir="ltr"></label>
-          <label class="field"><span>لینک واقعی ساماندهی</span><input id="f_samandehiLink" type="url" dir="ltr" placeholder="https://logo.samandehi.ir/..."></label>
-          <label class="field"><span>کد ساماندهی (اختیاری)</span><input id="f_samandehiCode" type="text" dir="ltr"></label>
-          <p class="hint small">بدون لینک واقعی، نشان نمایش داده نمی‌شود.</p>
+          <legend>مکان، ساعت کاری و مسیریابی</legend>
+          <label class="field"><span>آدرس</span><input id="f_address" type="text" placeholder="تهران، خیابان ..."></label>
+          <label class="field"><span>ساعت کاری</span><input id="f_hours" type="text" placeholder="شنبه تا پنجشنبه، ۱۰ تا ۱۹"></label>
+          <label class="field"><span>لینک نشان (Neshan)</span><input id="f_neshan" type="text" dir="ltr" placeholder="https://nshn.ir/...">
+            <span class="hint small">لینک اشتراک مکان را از اپ نشان بگیرید (مکان را ثبت کنید، بعد Share). اگر خالی باشد، دکمهٔ مسیریابی اصلاً نمایش داده نمی‌شود.</span></label>
         </fieldset>
 
         <fieldset class="card">
