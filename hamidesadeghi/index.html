@@ -23,80 +23,82 @@
   عکس پروفایل (avatar.webp) و عکس‌های نمونه‌کار (portfolio-N.webp) فایل جدا هستند و داخل HTML جاسازی نمی‌شوند.
 -->
 <style>
-:root{--bg:#eef3f6;--ink:#0B2A3D;--mut:#54748a;--acc:#1b7392;--sh-d:#c3d2dc;--sh-l:#ffffff;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--bg:#eef3f6;--ink:#0B2A3D;--mut:#718490;--acc:#1b7392;--sh-d:#cfd3d6;--sh-l:#fcfdfe;--font-body:'Vazirmatn',system-ui,sans-serif;--font-head:'Vazirmatn',system-ui,sans-serif;--r-btn:99px;--r-tile:22px;--r-card:20px;--r-panel:26px;--r-avatar:50%;--ease:cubic-bezier(.22,1,.36,1)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:'Vazirmatn',system-ui,sans-serif;font-weight:300;min-height:100dvh;display:flex;justify-content:center}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-weight:300;min-height:100dvh;display:flex;justify-content:center}
 .wrap{width:100%;max-width:420px;margin:0 auto;padding:36px 22px 32px;text-align:center}
-.avatar-ring{width:152px;height:152px;border-radius:50%;margin:0 auto;padding:11px;background:var(--bg);box-shadow:10px 10px 20px var(--sh-d),-10px -10px 20px var(--sh-l);animation:fadeUp .8s var(--ease) both}
-.avatar-in{width:100%;height:100%;border-radius:50%;padding:7px;background:var(--bg);box-shadow:inset 5px 5px 10px var(--sh-d),inset -5px -5px 10px var(--sh-l)}
-.avatar-in img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:var(--sh-d)}
-.avatar-initials{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:52px;font-weight:600}
-h1{font-size:30px;font-weight:700;line-height:1.3;margin-top:22px;animation:fadeUp .8s .08s var(--ease) both}
+.avatar-ring{width:152px;height:152px;border-radius:var(--r-avatar);margin:0 auto;padding:11px;background:var(--bg);box-shadow:10px 10px 20px var(--sh-d),-10px -10px 20px var(--sh-l);animation:fadeUp .8s var(--ease) both}
+.avatar-in{width:100%;height:100%;border-radius:var(--r-avatar);padding:7px;background:var(--bg);box-shadow:inset 5px 5px 10px var(--sh-d),inset -5px -5px 10px var(--sh-l)}
+.avatar-in img{width:100%;height:100%;border-radius:var(--r-avatar);object-fit:cover;display:block;background:var(--sh-d)}
+.avatar-initials{width:100%;height:100%;border-radius:var(--r-avatar);display:grid;place-items:center;background:var(--acc);color:#fff;font-size:52px;font-weight:600}
+h1{font-family:var(--font-head);font-size:30px;font-weight:700;line-height:1.3;margin-top:22px;text-wrap:balance;animation:fadeUp .8s .08s var(--ease) both}
 .latin{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:6px;color:var(--mut);margin-top:2px;text-transform:uppercase;animation:fadeUp .8s .14s var(--ease) both}
 .role{margin-top:10px;font-size:14.5px;color:var(--mut);animation:fadeUp .8s .2s var(--ease) both}
 .role b{color:var(--ink);font-weight:500}
 .desc{margin-top:6px;font-size:13.5px;color:var(--mut);line-height:1.9;animation:fadeUp .8s .22s var(--ease) both}
 .proof{margin-top:5px;font-size:12.5px;color:var(--mut);animation:fadeUp .8s .24s var(--ease) both}
-.pill{display:inline-block;margin-top:15px;padding:9px 20px;border-radius:99px;background:var(--bg);box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l);color:var(--acc);font-size:12.5px;font-weight:500;animation:fadeUp .8s .28s var(--ease) both}
+.pill{display:inline-block;margin-top:15px;padding:9px 20px;border-radius:var(--r-btn);background:var(--bg);box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l);color:var(--acc);font-size:12.5px;font-weight:500;animation:fadeUp .8s .28s var(--ease) both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px;border:none;border-radius:99px;background:var(--bg);color:var(--ink);font-size:15.5px;font-weight:500;font-family:inherit;cursor:pointer;text-decoration:none;box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);transition:box-shadow .18s var(--ease),transform .18s var(--ease)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px;border:none;border-radius:var(--r-btn);background:var(--bg);color:var(--ink);font-size:15.5px;font-weight:500;font-family:inherit;cursor:pointer;text-decoration:none;overflow-wrap:anywhere;box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);transition:box-shadow .18s var(--ease),transform .18s var(--ease)}
 .btn svg{width:21px;height:21px;fill:currentColor;flex:none}
 .btn:active{box-shadow:inset 5px 5px 10px var(--sh-d),inset -5px -5px 10px var(--sh-l);transform:scale(.985)}
 .btn-primary{margin-top:24px;color:var(--acc);animation:fadeUp .8s .34s var(--ease) both}
 .btn-primary svg{color:#1faa55}
-.announce{margin-bottom:20px;padding:11px 16px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;font-weight:500;animation:fadeUp .8s var(--ease) both}
+.announce{margin-bottom:20px;padding:11px 16px;border-radius:var(--r-btn);background:var(--acc);color:#fff;font-size:13px;font-weight:500;animation:fadeUp .8s var(--ease) both}
 .sec{margin-top:30px;text-align:right;animation:fadeUp .8s .4s var(--ease) both}
-.sec>h2{font-size:16px;font-weight:700}
+.sec>h2{font-family:var(--font-head);font-size:16px;font-weight:700;text-wrap:balance}
 .sec>.sec-sub{font-size:12.5px;color:var(--mut);margin-top:2px}
 .svc{margin-top:14px;display:grid;gap:12px}
-.svc-row{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:20px;background:var(--bg);box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);text-align:right}
+.svc-row{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:var(--r-card);background:var(--bg);box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);text-align:right}
 .svc-row b{font-size:14px;font-weight:600;display:block}
 .svc-row span{font-size:12px;color:var(--mut);display:block;margin-top:1px}
 .svc-price{margin-inline-start:auto;text-align:left;white-space:nowrap;font-weight:700;color:var(--acc);font-size:14px}
 .svc-price small{display:block;font-weight:400;color:var(--mut);font-size:11px;margin-top:1px}
-.pf-grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pf-item{border-radius:20px;overflow:hidden;box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);background:var(--bg)}
+.pf-grid{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pf-item{border-radius:var(--r-card);overflow:hidden;box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);background:var(--bg)}
 .pf-item img{width:100%;aspect-ratio:1;display:block;object-fit:cover}
 .pf-item figcaption{font-size:12px;padding:9px 10px;color:var(--mut);text-align:center}
 .course{margin-top:14px;display:grid;gap:12px}
-.course-row{padding:16px;border-radius:20px;background:var(--bg);box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);text-align:right}
+.course-row{padding:16px;border-radius:var(--r-card);background:var(--bg);box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);text-align:right}
 .course-row b{font-size:14.5px;font-weight:600;display:block}
 .course-row p{font-size:12.5px;color:var(--mut);line-height:1.9;margin-top:4px}
 .course-row .c-price{margin-top:8px;font-size:13.5px;font-weight:700;color:var(--acc)}
 .rev{margin-top:14px;display:grid;gap:12px}
-.rev-row{padding:16px 18px;border-radius:20px;background:var(--bg);box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);text-align:right}
+.rev-row{padding:16px 18px;border-radius:var(--r-card);background:var(--bg);box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);text-align:right}
 .rev-row p{font-size:13.5px;line-height:1.9}
 .rev-row b{display:block;margin-top:8px;font-size:12.5px;color:var(--acc)}
 .about-p{margin-top:12px;font-size:13.5px;line-height:2;color:var(--mut);text-align:right}
-.contact{margin-top:14px;padding:18px 16px;border-radius:26px;background:var(--bg);box-shadow:inset 6px 6px 12px var(--sh-d),inset -6px -6px 12px var(--sh-l);text-align:right}
+.contact{margin-top:14px;padding:18px 16px;border-radius:var(--r-panel);background:var(--bg);box-shadow:inset 6px 6px 12px var(--sh-d),inset -6px -6px 12px var(--sh-l);text-align:right}
 .contact .c-row{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.9}
 .contact .c-row+.c-row{margin-top:8px}
 .contact .c-row svg{width:20px;height:20px;fill:var(--acc);flex:none;margin-top:3px}
 .contact .neshan-btn{margin-top:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;animation:fadeUp .8s .4s var(--ease) both}
-.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 4px 15px;border:none;border-radius:22px;background:var(--bg);color:var(--ink);font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;text-decoration:none;box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);transition:box-shadow .18s var(--ease),transform .18s var(--ease)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:14px;margin-top:22px;animation:fadeUp .8s .4s var(--ease) both}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 4px 15px;border:none;border-radius:var(--r-tile);background:var(--bg);color:var(--ink);font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;text-decoration:none;box-shadow:7px 7px 14px var(--sh-d),-7px -7px 14px var(--sh-l);transition:box-shadow .18s var(--ease),transform .18s var(--ease)}
 .tile svg{width:24px;height:24px;fill:currentColor}
 .tile:active{box-shadow:inset 5px 5px 10px var(--sh-d),inset -5px -5px 10px var(--sh-l);transform:scale(.97)}
-.panel{margin-top:22px;padding:20px 16px 18px;border-radius:26px;background:var(--bg);box-shadow:inset 6px 6px 12px var(--sh-d),inset -6px -6px 12px var(--sh-l);animation:fadeUp .8s .46s var(--ease) both}
+.panel{margin-top:22px;padding:20px 16px 18px;border-radius:var(--r-panel);background:var(--bg);box-shadow:inset 6px 6px 12px var(--sh-d),inset -6px -6px 12px var(--sh-l);animation:fadeUp .8s .46s var(--ease) both}
 .panel-label{font-size:11px;letter-spacing:3px;color:var(--mut);font-weight:500}
-.msg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.msg-btn{display:flex;align-items:center;gap:9px;padding:12px 14px;border-radius:16px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:500;font-family:inherit;text-decoration:none;box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l);transition:box-shadow .18s var(--ease),transform .18s var(--ease)}
+.msg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+.msg-btn{display:flex;align-items:center;gap:9px;padding:12px 14px;border-radius:var(--r-card);background:var(--bg);color:var(--ink);font-size:13px;font-weight:500;font-family:inherit;text-decoration:none;overflow-wrap:anywhere;box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l);transition:box-shadow .18s var(--ease),transform .18s var(--ease)}
 .msg-btn svg{width:21px;height:21px;fill:currentColor;flex:none}
 .msg-btn:active{box-shadow:inset 4px 4px 8px var(--sh-d),inset -4px -4px 8px var(--sh-l);transform:scale(.97)}
 .custom-btn{margin-top:12px;animation:fadeUp .8s .5s var(--ease) both}
-.phone{display:inline-flex;margin-top:22px;padding:12px 22px;border:none;border-radius:99px;background:var(--bg);box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l);color:var(--mut);font-size:13px;letter-spacing:1px;direction:ltr;cursor:pointer;font-family:inherit;transition:box-shadow .18s var(--ease),transform .18s var(--ease);animation:fadeUp .8s .58s var(--ease) both}
+.phone{display:inline-flex;margin-top:22px;padding:12px 22px;border:none;border-radius:var(--r-btn);background:var(--bg);box-shadow:5px 5px 10px var(--sh-d),-5px -5px 10px var(--sh-l);color:var(--mut);font-size:13px;letter-spacing:1px;direction:ltr;cursor:pointer;font-family:inherit;transition:box-shadow .18s var(--ease),transform .18s var(--ease);animation:fadeUp .8s .58s var(--ease) both}
 .phone:active{box-shadow:inset 4px 4px 8px var(--sh-d),inset -4px -4px 8px var(--sh-l);transform:scale(.97)}
 footer{margin-top:22px;font-size:11px;color:var(--mut);letter-spacing:1px;animation:fadeUp .8s .62s var(--ease) both}
 footer a{color:var(--acc);text-decoration:none;font-weight:500}
-.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:99px;font-size:13px;font-weight:500;z-index:99;opacity:0;transition:all .4s var(--ease);white-space:nowrap}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:var(--r-btn);font-size:13px;font-weight:500;z-index:99;opacity:0;transition:all .4s var(--ease);white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+::selection{background:var(--acc);color:#fff}
 </style>
 </head>
 <body>
 <div class="wrap">
   
-  <div class="avatar-ring"><div class="avatar-in"><img src="avatar.webp" alt="حمیده صادقی"></div></div>
+  <div class="avatar-ring"><div class="avatar-in"><img src="avatar.webp" alt="حمیده صادقی" decoding="async"></div></div>
 
   <h1>حمیده صادقی</h1>
   <div class="latin">HAMIDE SADEGHI</div>
@@ -114,13 +116,13 @@ footer a{color:var(--acc);text-decoration:none;font-weight:500}
   <div class="sec"><h2>درباره</h2><p class="about-p">حمیده صادقی، مربی رسمی فنی و حرفه‌ای؛ آموزش ۲۰ لاین تخصصی زیبایی شامل میکاپ، تراپی مو، رنگ و لایت — از صفر تا ورود به بازار کار.</p></div>
   <div class="sec"><h2>آدرس و ساعت کاری</h2><div class="contact"><div class="c-row"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 8.5c0 5.25 7 13 7 13s7-7.75 7-13C19 5.13 15.87 2 12 2zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>تهران — آدرس دقیق سالن به‌زودی</span></div><div class="c-row"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg><span>شنبه تا پنجشنبه، ۱۰ تا ۱۹</span></div><a class="btn neshan-btn" href="https://nshn.ir/?lat=35.6892&amp;lng=51.3890" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 8.5c0 5.25 7 13 7 13s7-7.75 7-13C19 5.13 15.87 2 12 2zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>مسیریابی با نشان</a></div></div>
 
-  <div class="grid"><a class="tile" href="tel:+989390322192"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>تماس</a><a class="tile" href="https://instagram.com/hamideh.sadeghi_beauty" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.25.15 4.77 1.7 4.92 4.92.06 1.27.07 1.65.07 4.86s-.01 3.59-.07 4.86c-.15 3.22-1.66 4.77-4.92 4.92-1.3.06-1.7.07-4.9.07s-3.6-.01-4.9-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.1 15.6 2.1 15.2 2.1 12s.01-3.59.07-4.86C2.32 3.92 3.83 2.37 7.1 2.22 8.4 2.2 8.8 2.2 12 2.2zm0 3.7a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2zm0 10.06a3.96 3.96 0 1 1 0-7.92 3.96 3.96 0 0 1 0 7.92zm6.36-11.85a1.43 1.43 0 1 0 0 2.86 1.43 1.43 0 0 0 0-2.86z"/></svg>اینستاگرام</a><a class="tile" href="https://www.threads.net/@hamideh.sadeghi_beauty" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><text x="12" y="17.5" text-anchor="middle" font-size="15" font-family="Georgia, serif" fill="currentColor">@</text></svg>تردز</a><a class="tile" href="https://nshn.ir/?lat=35.6892&amp;lng=51.3890" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 8.5c0 5.25 7 13 7 13s7-7.75 7-13C19 5.13 15.87 2 12 2zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>مسیریابی با نشان</a><button class="tile" type="button" id="shareBtn"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>اشتراک‌گذاری</button><a class="tile" href="contact.vcf" download><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>ذخیرهٔ مخاطب</a></div>
+  <div class="grid"><a class="tile" href="tel:+989390322192"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>تماس</a><a class="tile" href="https://instagram.com/hamideh.sadeghi_beauty" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.25.15 4.77 1.7 4.92 4.92.06 1.27.07 1.65.07 4.86s-.01 3.59-.07 4.86c-.15 3.22-1.66 4.77-4.92 4.92-1.3.06-1.7.07-4.9.07s-3.6-.01-4.9-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.1 15.6 2.1 15.2 2.1 12s.01-3.59.07-4.86C2.32 3.92 3.83 2.37 7.1 2.22 8.4 2.2 8.8 2.2 12 2.2zm0 3.7a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2zm0 10.06a3.96 3.96 0 1 1 0-7.92 3.96 3.96 0 0 1 0 7.92zm6.36-11.85a1.43 1.43 0 1 0 0 2.86 1.43 1.43 0 0 0 0-2.86z"/></svg>اینستاگرام</a><a class="tile" href="https://www.threads.net/@hamideh.sadeghi_beauty" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><text x="12" y="17.5" text-anchor="middle" font-size="15" font-family="Georgia, serif" fill="currentColor">@</text></svg>تردز</a><a class="tile" href="https://nshn.ir/?lat=35.6892&amp;lng=51.3890" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 8.5c0 5.25 7 13 7 13s7-7.75 7-13C19 5.13 15.87 2 12 2zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>مسیریابی با نشان</a><button class="tile" type="button" id="shareBtn" aria-label="اشتراک‌گذاری"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>اشتراک‌گذاری</button><a class="tile" href="contact.vcf" download><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>ذخیرهٔ مخاطب</a></div>
 
   
 
   
 
-  <button class="phone" type="button" id="copyPhone">۰۹۳۹ ۰۳۲ ۲۱۹۲ · کپی شماره</button>
+  <button class="phone" type="button" id="copyPhone" aria-label="کپی شماره تلفن">۰۹۳۹ ۰۳۲ ۲۱۹۲ · کپی شماره</button>
 
   <footer>ساخته‌شده با <a href="https://tapbio.github.io/">Tapbio</a></footer>
 </div>
@@ -131,11 +133,12 @@ footer a{color:var(--acc);text-decoration:none;font-weight:500}
 (function(){
   var toast=document.getElementById('toast'),t;
   function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show');},2000);}
-  document.getElementById('copyPhone').addEventListener('click',function(){
+  var cp=document.getElementById('copyPhone');
+  if(cp){cp.addEventListener('click',function(){
     var num='09390322192';
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(num).then(function(){show('شماره کپی شد');});}
     else{var ta=document.createElement('textarea');ta.value=num;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');show('شماره کپی شد');}catch(e){}document.body.removeChild(ta);}
-  });
+  });}
   var shareBtn=document.getElementById('shareBtn');
   if(shareBtn){shareBtn.addEventListener('click',async function(){
     var data={title:document.title,text:'حمیده صادقی',url:location.href};
